@@ -5,6 +5,7 @@ import "./globals.css";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import MotionRoot from "@/components/providers/MotionRoot";
 import Chrome from "@/components/chrome/Chrome";
+import Intro from "@/components/chrome/Intro";
 import { meta, site } from "@/lib/content";
 
 const ogImage = { url: "/og/og-home.png", width: 1200, height: 630, alt: site.title };
@@ -35,7 +36,7 @@ export const viewport: Viewport = {
 };
 
 /* Set the theme before first paint: stored choice first, then the system preference. */
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}})()`;
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;if(sessionStorage.getItem("intro"))document.documentElement.dataset.intro="done"}catch(e){document.documentElement.dataset.theme="light"}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -47,7 +48,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-14 focus:z-[110] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-onaccent">
           Skip to content
         </a>
+        <noscript><style>{`.intro{display:none!important}.scatter{transform:none!important}.scatter-fade{opacity:1!important}`}</style></noscript>
         <MotionRoot>
+          <Intro />
           <SmoothScroll>
             <Chrome />
             <main id="main" tabIndex={-1} className="pb-[var(--bar)] pt-[var(--bar)] outline-none">{children}</main>

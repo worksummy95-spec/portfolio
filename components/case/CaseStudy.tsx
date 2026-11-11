@@ -7,31 +7,25 @@ import Blocks from "@/components/ui/Blocks";
 import Stamps from "@/components/ui/Stamp";
 import Reveal from "@/components/ui/Reveal";
 import Contact from "@/components/sections/Contact";
+import Rise from "@/components/ui/Rise";
+import { useIntroDone } from "@/hooks/useIntroDone";
 
 const list = (s: string) => s.split(" · ");
 
 export default function CaseStudy({ data }: { data: Case }) {
+  const go = useIntroDone();
   return (
     <article>
       <header className="mx-auto max-w-wrap px-4 pt-10 md:px-6 md:pt-16">
-        <h1 className="display max-w-[17ch] text-[clamp(2.3rem,6vw,5.4rem)]">
-          {data.title.split(" ").map((word, i) => (
-            <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-              <motion.span className="inline-block" initial={{ y: "108%" }} animate={{ y: 0 }}
-                transition={{ duration: 0.9, delay: 0.05 + i * 0.045, ease: [0.16, 1, 0.3, 1] }}>
-                {word}&nbsp;
-              </motion.span>
-            </span>
-          ))}
-        </h1>
+        <Rise as="h1" inView={false} start={go} text={data.title} className="display max-w-[17ch] text-[clamp(2.3rem,6vw,5.4rem)]" />
         <motion.p className="mt-7 max-w-[46ch] text-xl leading-snug text-mute md:text-2xl"
-          initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }}>
+          initial={{ opacity: 0, y: 14 }} animate={go ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, delay: 0.5 }}>
           {data.summary}
         </motion.p>
 
         {/* The case record: one row per fact about the case. */}
         <motion.dl className="mt-12 grid border-t-2 border-ink md:mt-16 lg:grid-cols-12"
-          initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.55 }}>
+          initial={{ opacity: 0, y: 14 }} animate={go ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, delay: 0.65 }}>
           <div className="lg:col-span-7 lg:pr-8">
             {[
               ["Case", `${data.index}, ${data.mode}`],

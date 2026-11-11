@@ -6,6 +6,7 @@ import Systems from "@/components/sections/Systems";
 import Builds from "@/components/sections/Builds";
 import Capabilities from "@/components/sections/Capabilities";
 import Record from "@/components/sections/Record";
+import Marquee from "@/components/ui/Marquee";
 import Pov from "@/components/sections/Pov";
 import Contact from "@/components/sections/Contact";
 import JsonLd from "@/components/seo/JsonLd";
@@ -49,6 +50,8 @@ export default function Home() {
       <Systems />
       <Builds />
       <Record />
+      <Marquee />
+      <div className="h-24 md:h-36" />
       <Capabilities />
       <Pov />
       <Contact />

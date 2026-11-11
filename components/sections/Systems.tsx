@@ -5,6 +5,7 @@ import { motion, useInView } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import Stamps from "@/components/ui/Stamp";
 import Reveal from "@/components/ui/Reveal";
+import Rise from "@/components/ui/Rise";
 import { governanceLayer, systems } from "@/lib/content";
 
 /* A selection walks the chain, one node at a time, while the system is on screen. */
@@ -41,7 +42,7 @@ export default function Systems() {
   return (
     <section id="systems" tabIndex={-1} className="mx-auto max-w-wrap px-4 py-24 outline-none md:px-6 md:py-36">
       <Reveal>
-        <h2 className="display text-[clamp(2.1rem,5.2vw,4.4rem)]">Operating systems</h2>
+        <Rise text="Operating systems" className="display text-[clamp(2.3rem,6.4vw,5.6rem)]" />
         <p className="prose-measure mt-6 text-lg text-mute md:text-xl">
           When a process repeats, I build the operating model for it. Three of them, each at a different stage.
         </p>

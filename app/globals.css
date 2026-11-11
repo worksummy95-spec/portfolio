@@ -60,7 +60,6 @@ body {
   line-height: 1.55;
   font-stretch: 100%;
   font-feature-settings: "kern", "liga", "calt";
-  overflow-x: hidden;
   caret-color: rgb(var(--accent));
   transition: background-color 0.5s var(--ease), color 0.5s var(--ease);
 }
@@ -191,3 +190,7 @@ html.lenis, html.lenis body { height: auto; }
   .scatter { transform: none !important; }
   .scatter-fade { opacity: 1 !important; animation: none !important; }
 }
+
+/* The opening field never blocks the page when motion is off, or after it has played this session. */
+html[data-intro="done"] .intro { display: none; }
+@media (prefers-reduced-motion: reduce) { .intro { display: none !important; } }

@@ -1,7 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy } from "@phosphor-icons/react";
 import Reveal from "@/components/ui/Reveal";
+import Rise from "@/components/ui/Rise";
 import { meta } from "@/lib/content";
 
 export default function Contact() {
@@ -12,10 +13,21 @@ export default function Contact() {
     window.setTimeout(() => setCopied("idle"), 2400);
   };
 
+  /* The address swells under the cursor, letter by letter. */
+  const mail = useRef<HTMLAnchorElement>(null);
+  const swell = (clientX: number | null) => {
+    mail.current?.querySelectorAll<HTMLElement>("span").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const t = clientX === null ? 0 : Math.max(0, 1 - Math.abs(clientX - (r.left + r.width / 2)) / 190);
+      el.style.fontStretch = `${88 + 37 * t}%`;
+      el.style.fontWeight = String(Math.round(520 + 300 * t));
+    });
+  };
+
   return (
     <footer id="contact" tabIndex={-1} className="mx-auto max-w-wrap px-4 pt-24 outline-none md:px-6 md:pt-36">
       <Reveal>
-        <h2 className="display max-w-[18ch] text-[clamp(2.1rem,5.2vw,4.4rem)]">Have a problem nobody has structured yet?</h2>
+        <Rise text="Have a problem nobody has structured yet?" className="display max-w-[18ch] text-[clamp(2.3rem,6.4vw,5.6rem)]" />
         <p className="prose-measure mt-6 text-lg text-mute md:text-xl">
           I am open to digital strategy and transformation roles, and to the occasional project. The full walkthrough of any case, with the working files, is available in an interview.
         </p>
@@ -23,9 +35,12 @@ export default function Contact() {
 
       <Reveal className="mt-12 border-y-2 border-ink md:mt-16">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-7 md:py-10">
-          <a href={"mailto:" + meta.email}
-            className="display break-all text-[clamp(1.5rem,5.6vw,5rem)] text-accent transition-[font-stretch,color] duration-700 ease-out [font-stretch:100%] hover:text-ink hover:[font-stretch:118%]">
-            {meta.email}
+          <a ref={mail} href={"mailto:" + meta.email} aria-label={"Email " + meta.email}
+            onPointerMove={(e) => e.pointerType === "mouse" && swell(e.clientX)} onPointerLeave={() => swell(null)}
+            className="display break-all text-[clamp(1.5rem,5.4vw,5rem)] text-accent">
+            {meta.email.split("").map((ch, i) => (
+              <span key={i} aria-hidden className="transition-[font-stretch,font-weight] duration-300 ease-out [font-stretch:88%] [font-weight:520]">{ch}</span>
+            ))}
           </a>
           <button type="button" onClick={copy} className="btn shrink-0" aria-live="polite">
             {copied === "done" ? <Check size={16} weight="bold" aria-hidden /> : <Copy size={16} weight="bold" aria-hidden />}

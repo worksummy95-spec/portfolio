@@ -1,27 +1,12 @@
 import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
+import Rise from "@/components/ui/Rise";
 import { experience, hero } from "@/lib/content";
-
-const WIDTHS = ["62%", "75%", "88%", "100%", "112%", "125%"];
 
 export default function Record() {
   return (
     <section id="experience" tabIndex={-1} className="mx-auto max-w-wrap px-4 py-24 outline-none md:px-6 md:py-36">
-      <Reveal>
-        <h2 className="display max-w-[16ch] text-[clamp(2.1rem,5.2vw,4.4rem)]">{experience.note}</h2>
-      </Reveal>
-
-      {/* The path, set wider at every step. */}
-      <Reveal>
-        <ol aria-label="Career path" className="mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[clamp(1.15rem,2.1vw,1.9rem)] font-semibold leading-tight text-accent">
-          {experience.path.map((p, i) => (
-            <li key={p} className="flex items-baseline gap-3" style={{ fontStretch: WIDTHS[i], fontWeight: 420 + i * 60 }}>
-              {p}
-              {i < experience.path.length - 1 && <span aria-hidden className="text-faint [font-stretch:100%] [font-weight:400]">/</span>}
-            </li>
-          ))}
-        </ol>
-      </Reveal>
+      <Rise text={experience.note} className="display max-w-[16ch] text-[clamp(2.3rem,6.4vw,5.6rem)]" />
 
       <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-8">
         <Reveal className="lg:col-span-4">

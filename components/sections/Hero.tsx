@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowRight, FileText } from "@phosphor-icons/react";
 import Stamps from "@/components/ui/Stamp";
+import CellField from "@/components/ui/CellField";
+import { useIntroDone } from "@/hooks/useIntroDone";
 import { hero, meta, register } from "@/lib/content";
 
 /*
@@ -39,21 +41,25 @@ export default function Hero() {
   const [sorted, setSorted] = useState(false);
   const [hover, setHover] = useState<number | null>(null);
 
+  const go = useIntroDone();
+
   useEffect(() => {
-    const id = window.setTimeout(() => setSorted(true), 900);
+    if (!go) return;
+    const id = window.setTimeout(() => setSorted(true), 1250);
     return () => window.clearTimeout(id);
-  }, []);
+  }, [go]);
 
   const fade = "scatter-fade transition-opacity duration-700 ease-out " + (sorted ? "opacity-100" : "opacity-0");
 
   return (
     <section id="top" tabIndex={-1} className="relative flex min-h-[calc(100dvh-var(--bar)*2)] flex-col justify-between overflow-hidden outline-none">
-      <div className="mx-auto grid w-full max-w-wrap gap-8 px-4 pt-10 md:px-6 md:pt-14 lg:grid-cols-12 lg:gap-6">
+      <CellField />
+      <div className="relative mx-auto grid w-full max-w-wrap gap-8 px-4 pt-10 md:px-6 md:pt-14 lg:grid-cols-12 lg:gap-6">
         <h1 className="display text-[clamp(2.5rem,5.75vw,5.25rem)] lg:col-span-9">
           {["I bring structure to", "complex business and", "digital problems."].map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.06em]">
-              <motion.span className="block" initial={{ y: "108%" }} animate={{ y: 0 }}
-                transition={{ duration: 1, delay: 0.08 + i * 0.09, ease: [0.16, 1, 0.3, 1] }}>
+              <motion.span className="scatter block" initial={{ y: "108%" }} animate={go ? { y: 0 } : { y: "108%" }}
+                transition={{ duration: 1.1, delay: 0.3 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}>
                 {i === 0 ? (
                   <>
                     I bring{" "}
@@ -68,7 +74,7 @@ export default function Hero() {
           ))}
         </h1>
         <motion.div className="flex flex-col gap-6 lg:col-span-3 lg:justify-end lg:pb-2"
-          initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.45 }}>
+          initial={{ opacity: 0, y: 16 }} animate={go ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }} transition={{ duration: 0.9, delay: 0.7 }}>
           <p className="max-w-[40ch] text-lg leading-snug text-mute">{hero.short}</p>
           <div className="flex flex-wrap gap-3">
             <a href="#work" className="btn btn-solid">See the work <ArrowDown size={16} weight="bold" aria-hidden /></a>
@@ -77,7 +83,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <div className="mx-auto mt-12 w-full max-w-wrap px-4 pb-6 md:px-6 lg:mt-10">
+      <div className="relative mx-auto mt-12 w-full max-w-wrap px-4 pb-6 md:px-6 lg:mt-10">
         <div className="mb-3 flex items-end justify-between gap-4">
           <p className="max-w-[34ch] text-sm leading-snug text-mute md:max-w-none">Four problems, as I found them and as I left them.</p>
           <div role="group" aria-label="Register view" className="relative flex shrink-0 border border-ink text-sm font-semibold">

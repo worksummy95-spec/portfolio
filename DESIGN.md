@@ -36,11 +36,15 @@ One accent only. Theme follows the system and can be switched from the top bar.
 
 ## Motion
 
-- Signature: the hero register sorting itself.
-- The selection glides between items (shared layout animation).
-- Width-axis transitions on hover and selection.
-- Rows fade up with a clearing blur on entry. Stamps land with a short stamp-in.
-- All of it is disabled under `prefers-reduced-motion`; the register is then shown already structured.
+- Opening, once per session: a solid field of ink with a counter, lifted away column by column. Route changes draw a blind of the same ink.
+- Hero: the register sorting itself, over a grid whose cells fill under the cursor.
+- Method pins on large screens and the scroll walks Diagnose, Build, Improve.
+- Work: a proof card follows the cursor and tilts with its speed; the hovered title widens, the rest recede.
+- Builds pins and pans sideways with the scroll (a swipe rail on phones).
+- Career path marquee that speeds up and turns with the scroll. One marquee only.
+- Point of view inks in word by word as it is scrolled. The email address swells under the cursor.
+- Headings rise word by word. The selection glides between items.
+- Pinned and cursor effects need a wide, tall, fine-pointer screen. Everything is disabled under `prefers-reduced-motion`; the register is then shown already structured.
 
 ## Rules for future work
 
