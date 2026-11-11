@@ -263,11 +263,48 @@ export const statusGlossary = [
   { status: "Roadmap", means: "Planned and sequenced. Not done." },
 ];
 
+/* Evidence charts. Every figure below is already stated in the case data; these only give it a shape. */
+export const evidence = {
+  funnel: {
+    title: "Ecommerce funnel, six days before and after",
+    org: "Jindal Herbals, Google Ads", href: "/work/digital-commerce-performance", status: "Coordinated · Measured",
+    note: "Each row is scaled to its own larger value. A six-day comparison shows direction, not a long-term trend.",
+    rows: [
+      { label: "Clicks", from: 2101, to: 4624, delta: "+120%" },
+      { label: "Page views", from: 670, to: 3823, delta: "+470%" },
+      { label: "Add-to-carts", from: 77, to: 385, delta: "+400%" },
+      { label: "Checkouts", from: 21, to: 109, delta: "+419%" },
+    ],
+  },
+  traffic: {
+    title: "Organic traffic, year on year", org: "Jindal Naturecure Institute", href: "/work/digital-strategy-seo-growth", status: "Measured",
+    note: "Indexed: the previous year is 100. No single optimisation is credited.", from: 100, to: 165, delta: "+65%",
+  },
+  response: {
+    title: "Time to respond to online reputation issues", org: "Jindal Aluminium", href: "/work/brand-communications-reputation", status: "Measured",
+    note: "From internal performance reporting.", before: 24, after: [4, 6], max: 24,
+  },
+  uat: {
+    title: "Policy portal, functional test cases", org: "Policy Access Portal UAT", href: "/work/digital-product-ai-adoption", status: "Validated",
+    count: 68, note: "Plus a 67-question bank for testing AI search.",
+  },
+  locations: {
+    title: "Locations in the Key Data Register", org: "JAL and JNI websites", href: "/work/enterprise-digital-platform-governance", status: "Built · Validated",
+    count: 241, note: "40 critical data points tracked across them.",
+  },
+  trackers: {
+    title: "Audit OS control trackers", org: "Deloitte internal audit", href: "/work/business-process-improvement-governance", status: "Built · Validated",
+    items: ["IDR tracker", "Evidence register", "Submission tracker", "Query log", "Observation tracker", "Risk and action tracker", "Meetings and dashboards", "Closure and decisions", "Evidence coverage and gaps"],
+    note: "Audit at final stage. Formal closure pending.",
+  },
+};
+
 /* Sheet tabs (homepage sections) and the formula each one shows in the top bar. */
 export const sheets = [
   { id: "top", tab: "Summary", fx: "=STRUCTURE(complex_problems)" },
   { id: "how", tab: "Method", fx: "=DIAGNOSE() -> BUILD() -> IMPROVE()" },
   { id: "work", tab: "Work", fx: "=FILTER(cases, evidence = TRUE)" },
+  { id: "evidence", tab: "Evidence", fx: "=CHART(measured_results)" },
   { id: "systems", tab: "Systems", fx: "=TRACE(request, evidence, action)" },
   { id: "builds", tab: "Builds", fx: "=LIST(things_i_built)" },
   { id: "experience", tab: "Record", fx: "=SORT(career, year)" },

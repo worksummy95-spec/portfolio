@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform, useVelocity } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform, useVelocity } from "motion/react";
 import { ArrowRight } from "@phosphor-icons/react";
 import Stamps from "@/components/ui/Stamp";
 import Rise from "@/components/ui/Rise";

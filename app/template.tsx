@@ -1,5 +1,5 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 /* Every route change draws a blind of ink up off the page. */
 export default function Template({ children }: { children: React.ReactNode }) {

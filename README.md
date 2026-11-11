@@ -1,6 +1,6 @@
-# Sumanth Manjunath: Portfolio v3, "The Register" (Next.js)
+# Sumanth Manjunath: Portfolio v4, "The Working Register" (Next.js)
 
-A full visual redesign on the `v3-redesign` branch. Content, routes, redirects and SEO are
+Branch `v4`, built on the v3 redesign: a draggable hero, a command bar and an evidence-charts section. Content, routes, redirects and SEO are
 carried over from v2; the look, layout and motion are new. See `DESIGN.md` for the system
 and `PRODUCT.md` for the brief. `main` and the live site at sumanthm.co.in are untouched.
 
@@ -8,7 +8,7 @@ and `PRODUCT.md` for the brief. `main` and the live site at sumanthm.co.in are u
 - Next.js 15 (App Router, fully static: 6 SSG case pages) · React 18 · TypeScript (strict)
 - Tailwind CSS 3.4 (colour tokens are CSS variables in `app/globals.css`, light and dark)
 - Archivo Variable and Martian Mono, self-hosted via Fontsource
-- Framer Motion, Lenis (smooth scroll), Phosphor icons
+- Motion (motion.dev), anime.js v4, Lenis (smooth scroll), Phosphor icons
 - All motion respects `prefers-reduced-motion`
 
 ## Run
@@ -25,8 +25,8 @@ npm run build && npm start
 app/                      layout (fonts, theme script, chrome), homepage, case route, sitemap, robots
 lib/content.ts            SINGLE SOURCE OF TRUTH: copy, cases, systems, register rows, redirects
 components/
-  chrome/    Chrome (formula bar + sheet tabs)
-  sections/  Hero, Method, Work, Legend, Systems, Builds, Record, Capabilities, Pov, Contact
+  chrome/    Chrome (formula bar + sheet tabs), Command (search), Intro
+  sections/  Hero, Method, Work, Evidence, Legend, Systems, Builds, Record, Capabilities, Pov, Contact
   case/      CaseStudy (case record, chapters, next case)
   ui/        Blocks, Shot (lightbox), SocialWall, Stamp, Reveal
 scripts/make-og.mjs       regenerates the Open Graph images and the Apple icon

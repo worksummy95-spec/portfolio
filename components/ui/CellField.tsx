@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 
 /*
  * The sheet behind the hero. A faint grid, and the cells under the cursor fill
- * with ink and fade, like a selection being dragged across. Pointer devices only.
+ * with ink and fade, like a selection being dragged across. A click sends a ring outward. Pointer devices only.
  */
 export default function CellField({ size = 64 }: { size?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -17,6 +17,7 @@ export default function CellField({ size = 64 }: { size?: number }) {
     if (!ctx) return;
 
     const cells = new Map<string, number>();
+    const waiting = new Map<string, number>();
     let raf = 0, w = 0, h = 0, last = "";
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim().split(" ").join(",");
@@ -49,7 +50,10 @@ export default function CellField({ size = 64 }: { size?: number }) {
         const next = life - 0.022;
         if (next <= 0) cells.delete(key); else cells.set(key, next);
       });
-      if (cells.size) raf = requestAnimationFrame(draw);
+      waiting.forEach((wait, key) => {
+        if (wait <= 0) { waiting.delete(key); cells.set(key, 1); } else waiting.set(key, wait - 1);
+      });
+      if (cells.size || waiting.size) raf = requestAnimationFrame(draw);
     };
     const move = (e: PointerEvent) => {
       const r = host.getBoundingClientRect();
@@ -60,12 +64,25 @@ export default function CellField({ size = 64 }: { size?: number }) {
       if (!raf) raf = requestAnimationFrame(draw);
     };
 
+    /* A click sends a ring of cells outward from where it landed. */
+    const press = (e: PointerEvent) => {
+      const r = host.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      if (x < 0 || y < 0 || x > w || y > h) return;
+      const cx = Math.floor(x / size), cy = Math.floor(y / size);
+      for (let dx = -9; dx <= 9; dx++) for (let dy = -9; dy <= 9; dy++) {
+        const d = Math.hypot(dx, dy);
+        if (d <= 9 && Math.abs(d - Math.round(d)) < 0.5) waiting.set(`${cx + dx}:${cy + dy}`, Math.round(d * 3));
+      }
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
     const ro = new ResizeObserver(resize);
     ro.observe(host);
     const mo = new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(draw); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     window.addEventListener("pointermove", move, { passive: true });
-    return () => { ro.disconnect(); mo.disconnect(); window.removeEventListener("pointermove", move); cancelAnimationFrame(raf); };
+    window.addEventListener("pointerdown", press, { passive: true });
+    return () => { ro.disconnect(); mo.disconnect(); window.removeEventListener("pointermove", move); window.removeEventListener("pointerdown", press); cancelAnimationFrame(raf); };
   }, [size]);
 
   return <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />;

@@ -34,6 +34,15 @@ function Rows({ items }: { items: string[] }) {
   );
 }
 
+/* Bar widths for a before/after pair, as a share of the larger value. Null when either side is not a plain number. */
+const pair = (from?: string, to?: string): [number, number] | null => {
+  if (!from || !to || /[a-z+–-]/i.test(from + to.replace(/%$/, ""))) return null;
+  const a = parseFloat(from.replace(/[,%]/g, "")), b = parseFloat(to.replace(/[,%]/g, ""));
+  if (!isFinite(a) || !isFinite(b) || !a || !b) return null;
+  const max = Math.max(a, b);
+  return [(a / max) * 100, (b / max) * 100];
+};
+
 const wallSpan = (size?: string) =>
   size === "big" ? "md:col-span-2 md:row-span-2" : size === "tall" ? "md:row-span-2" : size === "wide" ? "md:col-span-2" : "";
 const wallRatio = (size?: string) => (size === "tall" ? "3/4" : size === "big" ? "1/1" : "4/3");
@@ -118,6 +127,12 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
                       </dd>
                       <dd className="display num text-[clamp(2.2rem,4.6vw,3.75rem)] text-accent">{m.to}</dd>
                       <dd className="num col-span-2 font-semibold md:col-span-1 md:text-right">{m.delta}</dd>
+                      {pair(m.from, m.to) && (
+                        <dd aria-hidden className="col-span-full mt-2 flex flex-col gap-[2px]">
+                          <span className="mark-before block h-2.5" style={{ width: `${pair(m.from, m.to)![0]}%`, minWidth: 3 }} />
+                          <span className="mark-after block h-2.5" style={{ width: `${pair(m.from, m.to)![1]}%` }} />
+                        </dd>
+                      )}
                     </div>
                   ))}
                 </dl>

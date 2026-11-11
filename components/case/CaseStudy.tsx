@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { ArrowRight } from "@phosphor-icons/react";
 import type { Case } from "@/lib/content";
 import Blocks from "@/components/ui/Blocks";

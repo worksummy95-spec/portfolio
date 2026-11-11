@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import Stamps from "@/components/ui/Stamp";
 import Reveal from "@/components/ui/Reveal";

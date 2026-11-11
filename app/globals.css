@@ -187,10 +187,25 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Without motion (or without JS) the register is simply shown structured. */
 @media (prefers-reduced-motion: reduce) {
-  .scatter { transform: none !important; }
+  .scatter, .frag { transform: none !important; }
+  .frag { opacity: 1 !important; }
   .scatter-fade { opacity: 1 !important; animation: none !important; }
 }
 
 /* The opening field never blocks the page when motion is off, or after it has played this session. */
 html[data-intro="done"] .intro { display: none; }
 @media (prefers-reduced-motion: reduce) { .intro { display: none !important; } }
+
+/* Chart marks. "Before" is hatched ink, "after" is solid accent, so the pair never relies on colour alone. */
+@layer components {
+  .mark-before {
+    background-image: repeating-linear-gradient(135deg, rgb(var(--ink) / 0.62) 0 1.5px, transparent 1.5px 5px);
+    box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.45);
+  }
+  .mark-after { background: rgb(var(--accent)); }
+  .kbd {
+    display: inline-flex; align-items: center; height: 1.375rem; padding: 0 0.375rem;
+    border: 1px solid var(--rule); background: rgb(var(--band));
+    font-family: "Martian Mono Variable", ui-monospace, monospace; font-stretch: 87.5%; font-size: 0.66rem; color: rgb(var(--mute));
+  }
+}

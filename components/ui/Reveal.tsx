@@ -1,5 +1,5 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 /* Rows fill down: a short rise with a blur that clears, staggered by index. */
 export default function Reveal({ children, i = 0, className = "", as = "div" }:

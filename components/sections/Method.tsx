@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { useMotionValueEvent, useScroll } from "framer-motion";
+import { useMotionValueEvent, useScroll } from "motion/react";
 import { approach } from "@/lib/content";
 import Rise from "@/components/ui/Rise";
 import Reveal from "@/components/ui/Reveal";

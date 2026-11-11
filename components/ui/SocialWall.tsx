@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { ArrowLeft, ArrowRight, Play, Stack, X } from "@phosphor-icons/react";
 import type { SocialPost } from "@/lib/content";
 

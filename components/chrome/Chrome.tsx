@@ -1,8 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Moon, Sun } from "@phosphor-icons/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { animate, scrambleText } from "animejs";
+import { ArrowLeft, ArrowRight, MagnifyingGlass, Moon, Sun } from "@phosphor-icons/react";
+import Command from "@/components/chrome/Command";
 import { cases, meta, sheets } from "@/lib/content";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useTheme } from "@/hooks/useTheme";
@@ -23,26 +26,47 @@ export default function Chrome() {
   const fx = current?.fx ?? "=NA()";
   const name = current?.tab ?? "404";
 
+  /* The command bar: opens from the formula bar, Cmd/Ctrl+K, or "/". */
+  const [cmd, setCmd] = useState(false);
+  const close = useCallback(() => setCmd(false), []);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement)?.tagName ?? "");
+      if ((e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) { e.preventDefault(); setCmd((v) => !v); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  /* The formula decodes itself whenever the sheet changes. */
+  const fxRef = useRef<HTMLSpanElement>(null);
+  const firstFx = useRef(true);
+  useEffect(() => {
+    const el = fxRef.current;
+    if (!el) return;
+    if (firstFx.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { firstFx.current = false; el.textContent = fx; return; }
+    const run = animate(el, { innerHTML: scrambleText({ text: fx, chars: "A-Z0-9=()_", from: "left" }), duration: 520, ease: "outQuad", onComplete: () => { el.textContent = fx; } });
+    return () => { run.cancel(); };
+  }, [fx]);
+
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-bars flex h-[var(--bar)] items-stretch border-b border-rule bg-paper/90 backdrop-blur-md">
         <Link href="/" className="flex items-center px-4 text-[0.95rem] font-semibold tracking-[-0.01em] [font-stretch:106%] md:px-6" aria-label="Sumanth Manjunath, home">
           Sumanth Manjunath
         </Link>
-        <div className="hidden min-w-0 flex-1 items-stretch border-l border-rule md:flex" aria-hidden>
+        <button type="button" onClick={() => setCmd(true)} aria-label="Search the portfolio (Control or Command K)"
+          className="group hidden min-w-0 flex-1 cursor-text items-stretch border-l border-rule text-left transition-colors hover:bg-band md:flex">
           <span className="mono flex w-40 items-center border-r border-rule px-3 text-mute"><span className="truncate">{name}</span></span>
           <span className="flex items-center px-3 text-sm italic text-faint [font-stretch:80%]">fx</span>
-          <span className="relative flex min-w-0 flex-1 items-center overflow-hidden">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.span key={fx} className="mono truncate text-ink"
-                initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
-                {fx}
-              </motion.span>
-            </AnimatePresence>
-          </span>
-        </div>
+          <span className="flex min-w-0 flex-1 items-center overflow-hidden"><span ref={fxRef} className="mono truncate text-ink" suppressHydrationWarning>{fx}</span></span>
+          <span className="flex items-center gap-1 px-3 opacity-70 transition-opacity group-hover:opacity-100"><span className="kbd">Ctrl</span><span className="kbd">K</span></span>
+        </button>
         <div className="ml-auto flex items-stretch">
+          <button type="button" onClick={() => setCmd(true)} aria-label="Search the portfolio"
+            className="grid w-11 place-items-center border-l border-rule text-mute transition-colors hover:bg-band hover:text-ink md:hidden">
+            <MagnifyingGlass size={17} weight="bold" />
+          </button>
           <button type="button" onClick={toggle} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             className="grid w-11 place-items-center border-l border-rule text-mute transition-colors hover:bg-band hover:text-ink">
             {theme === "dark" ? <Sun size={17} weight="bold" /> : <Moon size={17} weight="bold" />}
@@ -57,6 +81,7 @@ export default function Chrome() {
           </a>
         </div>
       </header>
+      <Command open={cmd} onClose={close} onTheme={toggle} />
 
       {tabs.length > 0 && (
         <nav aria-label={data ? "Case chapters" : "Sections"}

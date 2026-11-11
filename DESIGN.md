@@ -46,6 +46,13 @@ One accent only. Theme follows the system and can be switched from the top bar.
 - Headings rise word by word. The selection glides between items.
 - Pinned and cursor effects need a wide, tall, fine-pointer screen. Everything is disabled under `prefers-reduced-motion`; the register is then shown already structured.
 
+## v4: the working register
+
+- **Hero fragments are draggable** (anime.js `createDraggable`, spring release). "Structured" springs them into their cells; if nobody touches them they structure themselves after a moment. Touch devices get the animation without dragging, so scrolling is never blocked.
+- **The formula bar is a command bar.** Click it, press Ctrl/Cmd+K or "/". It searches sheets, cases and actions. The formula text scrambles when the sheet changes (anime.js `scrambleText`).
+- **Evidence section.** Charts of numbers already stated in the cases (`evidence` in `lib/content.ts`): paired before/after bars, an indexed bar pair, a range on a time axis, and unit grids. "Before" is hatched ink and "after" is solid accent, so the pair never depends on colour. Values are labelled directly, rows have a readout on hover, and every tile states its caveat.
+- Libraries: `motion` (motion.dev) for React-driven animation and layout, `animejs` v4 for draggables, staggered chart entrances and text scramble.
+
 ## Rules for future work
 
 - No eyebrow labels above headings, no em dashes, no gradients, no rounded corners, no second accent.

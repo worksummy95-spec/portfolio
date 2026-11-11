@@ -48,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-14 focus:z-[110] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-onaccent">
           Skip to content
         </a>
-        <noscript><style>{`.intro{display:none!important}.scatter{transform:none!important}.scatter-fade{opacity:1!important}`}</style></noscript>
+        <noscript><style>{`.intro{display:none!important}.scatter,.frag{transform:none!important}.frag{opacity:1!important}.scatter-fade{opacity:1!important}`}</style></noscript>
         <MotionRoot>
           <Intro />
           <SmoothScroll>

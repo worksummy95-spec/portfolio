@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { motion, useAnimationFrame, useMotionValue, useScroll, useSpring, useTransform, useVelocity } from "framer-motion";
+import { motion, useAnimationFrame, useMotionValue, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
 import { experience } from "@/lib/content";
 
 const WIDTHS = ["62%", "75%", "88%", "100%", "112%", "125%"];

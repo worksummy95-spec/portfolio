@@ -1,5 +1,5 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 /* A heading whose words rise out of their own baseline, one after another. */
 export default function Rise({ text, className = "", as = "h2", id, start = true, inView = true }:

@@ -1,6 +1,7 @@
 import Hero from "@/components/sections/Hero";
 import Method from "@/components/sections/Method";
 import Work from "@/components/sections/Work";
+import Evidence from "@/components/sections/Evidence";
 import Legend from "@/components/sections/Legend";
 import Systems from "@/components/sections/Systems";
 import Builds from "@/components/sections/Builds";
@@ -46,6 +47,7 @@ export default function Home() {
       <Hero />
       <Method />
       <Work />
+      <Evidence />
       <Legend />
       <Systems />
       <Builds />
