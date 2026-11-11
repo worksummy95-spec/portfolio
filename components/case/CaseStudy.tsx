@@ -1,149 +1,107 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import { work, type Case } from "@/lib/content";
+import { motion } from "framer-motion";
+import { ArrowRight } from "@phosphor-icons/react";
+import type { Case } from "@/lib/content";
 import Blocks from "@/components/ui/Blocks";
-import { ArrowUpRight } from "@/components/ui/Icon";
-import { useActiveSection } from "@/hooks/useActiveSection";
-import { useCanAnimate } from "@/hooks/useCanAnimate";
+import Stamps from "@/components/ui/Stamp";
+import Reveal from "@/components/ui/Reveal";
+import Contact from "@/components/sections/Contact";
+
+const list = (s: string) => s.split(" · ");
 
 export default function CaseStudy({ data }: { data: Case }) {
-  const coverRef = useRef<HTMLElement>(null);
-  const canAnim = useCanAnimate();
-  const { scrollYProgress } = useScroll({ target: coverRef, offset: ["start start", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const titleY = useTransform(scrollYProgress, [0, 1], [0, 70]);
-  const titleFade = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
-  const active = useActiveSection(data.chapters.map((c) => c.id));
-  const proof = work.find((w) => w.slug === data.slug)?.proof;
-
   return (
     <article>
-      {/* Cover */}
-      <header ref={coverRef} className="relative flex min-h-[64vh] flex-col justify-end overflow-hidden md:min-h-[58vh]">
-        <motion.div style={canAnim ? { y: imgY, scale: 1.12 } : undefined} className="absolute inset-0">
-          <Image src={data.cover.src} alt={data.cover.alt} fill priority sizes="100vw" className="object-cover object-[72%_45%]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/55 to-bg/25" />
-          <div className="absolute inset-0 bg-gradient-to-r from-bg/40 to-transparent" />
-        </motion.div>
-        <motion.div style={canAnim ? { y: titleY, opacity: titleFade } : undefined}
-          className="relative mx-auto w-full max-w-wrap px-6 pb-12 pt-32 md:px-10 md:pb-16">
-          <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.7 }}
-            className="mb-6 flex flex-wrap items-center gap-x-3 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent">
-            <Link href="/#work" className="mr-2 text-faint transition-colors hover:text-ink">← Work</Link>
-            <span>{data.index}</span><span className="text-faint">/</span><span>{data.mode}</span>
-            <span className="text-faint">—</span><span className="text-muted">{data.client}</span>
-          </motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-4xl text-balance font-serif text-4xl leading-[1.04] tracking-[-0.02em] text-ink md:text-[clamp(3rem,6vw,6rem)] md:leading-[1.0]">
-            {data.title}
-          </motion.h1>
-          {proof && (
-            <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.7 }}
-              className="mt-6 font-mono text-[0.74rem] uppercase tracking-[0.14em] text-accentsoft">
-              {proof}
-            </motion.p>
-          )}
-        </motion.div>
+      <header className="mx-auto max-w-wrap px-4 pt-10 md:px-6 md:pt-16">
+        <h1 className="display max-w-[17ch] text-[clamp(2.3rem,6vw,5.4rem)]">
+          {data.title.split(" ").map((word, i) => (
+            <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+              <motion.span className="inline-block" initial={{ y: "108%" }} animate={{ y: 0 }}
+                transition={{ duration: 0.9, delay: 0.05 + i * 0.045, ease: [0.16, 1, 0.3, 1] }}>
+                {word}&nbsp;
+              </motion.span>
+            </span>
+          ))}
+        </h1>
+        <motion.p className="mt-7 max-w-[46ch] text-xl leading-snug text-mute md:text-2xl"
+          initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }}>
+          {data.summary}
+        </motion.p>
+
+        {/* The case record: one row per fact about the case. */}
+        <motion.dl className="mt-12 grid border-t-2 border-ink md:mt-16 lg:grid-cols-12"
+          initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.55 }}>
+          <div className="lg:col-span-7 lg:pr-8">
+            {[
+              ["Case", `${data.index}, ${data.mode}`],
+              ["For", list(data.client).join(", ")],
+              ["Context", data.context],
+              ["My role", list(data.role).join(", ")],
+            ].map(([k, v]) => (
+              <div key={k} className="grid gap-x-6 gap-y-1 border-b border-rule py-4 sm:grid-cols-[7rem_minmax(0,1fr)]">
+                <dt className="colhead pt-1">{k}</dt>
+                <dd className="max-w-[60ch] first-letter:uppercase">{v}</dd>
+              </div>
+            ))}
+          </div>
+          <div className="bg-band px-4 pb-6 lg:col-span-5 lg:px-6">
+            <div className="grid gap-x-6 gap-y-2 border-b border-rule py-4 sm:grid-cols-[7rem_minmax(0,1fr)]">
+              <dt className="colhead pt-1">Status</dt>
+              <dd><Stamps status={data.status} /></dd>
+            </div>
+            <div className="pt-4">
+              <dt className="colhead">Evidence</dt>
+              <dd>
+                <ol className="mt-2">
+                  {data.evidence.map((e, i) => (
+                    <li key={e} className="flex items-baseline gap-3 border-t border-rule py-2.5 first:border-t-0">
+                      <span className="mono num text-accent">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="font-medium leading-snug">{e}</span>
+                    </li>
+                  ))}
+                </ol>
+              </dd>
+            </div>
+          </div>
+        </motion.dl>
       </header>
 
-      {/* Case framing: context, summary, role, status and evidence */}
-      <section aria-label="Case overview" className="border-y border-line bg-bgalt">
-        <div className="mx-auto grid max-w-wrap gap-12 px-6 py-12 md:grid-cols-[1.25fr_0.75fr] md:gap-16 md:px-10 md:py-16">
-          <div className="flex flex-col gap-8">
-            <p className="max-w-3xl font-serif text-2xl leading-[1.15] tracking-[-0.015em] text-ink md:text-4xl">{data.summary}</p>
-            <dl className="grid gap-7 sm:grid-cols-2">
-              <div>
-                <dt className="mb-2 font-mono text-[0.66rem] uppercase tracking-[0.18em] text-faint">Context</dt>
-                <dd className="m-0 text-sm leading-6 text-muted">{data.context}</dd>
-              </div>
-              <div>
-                <dt className="mb-2 font-mono text-[0.66rem] uppercase tracking-[0.18em] text-faint">Role / scope</dt>
-                <dd className="m-0 text-sm leading-6 text-muted">{data.role}</dd>
-              </div>
-            </dl>
-          </div>
-          <div className="flex flex-col gap-8">
-            <div>
-              <p className="mb-3 font-mono text-[0.66rem] uppercase tracking-[0.18em] text-faint">Status</p>
-              <p className="inline-flex rounded-full border border-accent/50 bg-accent/[0.07] px-3.5 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-accentsoft">{data.status}</p>
+      <div className="mx-auto max-w-wrap px-4 md:px-6">
+        {data.chapters.map((c) => (
+          <section key={c.id} id={c.id} tabIndex={-1} className="grid gap-8 border-b border-rule py-16 outline-none md:py-24 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-3">
+              <h2 className="title text-2xl lg:sticky lg:top-[calc(var(--bar)+1.5rem)]">{c.label}</h2>
             </div>
-            <div>
-              <p className="mb-2 font-mono text-[0.66rem] uppercase tracking-[0.18em] text-faint">Evidence</p>
-              <ul className="space-y-2">
-                {data.evidence.map((item) => (
-                  <li key={item} className="flex gap-2 text-sm leading-6 text-muted">
-                    <span aria-hidden className="mt-[0.65rem] h-1 w-1 shrink-0 rounded-full bg-accent" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+            <div className="min-w-0 lg:col-span-9"><Blocks blocks={c.blocks} /></div>
+          </section>
+        ))}
 
-      {/* Body: sticky chapter rail + content */}
-      <div className="mx-auto grid max-w-wrap gap-12 px-6 py-16 md:grid-cols-[210px_1fr] md:gap-16 md:px-10 md:py-24">
-        <aside className="hidden md:block">
-          <nav className="sticky top-28 flex flex-col gap-1" aria-label="Chapters">
-            <span className="mb-4 font-mono text-[0.66rem] uppercase tracking-[0.2em] text-faint">Contents</span>
-            {data.chapters.map((c) => {
-              const on = active === c.id;
-              return (
-                <a key={c.id} href={`#${c.id}`}
-                  className={"group flex items-center gap-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.12em] transition-colors " + (on ? "text-ink" : "text-faint hover:text-muted")}>
-                  <span className={"h-px transition-all duration-500 ease-editorial " + (on ? "w-6 bg-accent" : "w-3 bg-faint group-hover:w-5")} />
-                  {c.label}
-                </a>
-              );
-            })}
-          </nav>
-        </aside>
-
-        <div className="flex flex-col gap-20 md:gap-28">
-          {data.chapters.map((c, i) => (
-            <section key={c.id} id={c.id} className="scroll-mt-28">
-              <div className="mb-10 flex items-center gap-4">
-                <span className="font-mono text-[0.7rem] tabular-nums text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <h2 className="m-0 font-mono text-[0.7rem] font-normal uppercase tracking-[0.18em] text-muted">{c.label}</h2>
-                <span className="h-px flex-1 bg-line" />
-              </div>
-              <Blocks blocks={c.blocks} />
-            </section>
-          ))}
-
-          {data.notes?.length ? (
-            <section aria-label="Notes" className="-mt-6 max-w-2xl border-t border-line pt-6 md:-mt-10">
-              <p className="mb-3 font-mono text-[0.64rem] uppercase tracking-[0.18em] text-faint">Notes</p>
-              <ol className="list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-faint marker:text-faint">
-                {data.notes.map((n) => <li key={n}>{n}</li>)}
-              </ol>
-            </section>
-          ) : null}
-        </div>
+        {data.notes?.length ? (
+          <section aria-labelledby="notes-h" className="grid gap-4 py-12 lg:grid-cols-12 lg:gap-8">
+            <h2 id="notes-h" className="colhead lg:col-span-3">Notes on the evidence</h2>
+            <ul className="flex max-w-[66ch] flex-col gap-2 text-[0.95rem] text-mute lg:col-span-9">
+              {data.notes.map((n) => <li key={n}>{n}</li>)}
+            </ul>
+          </section>
+        ) : null}
       </div>
 
-      <p className="mx-auto max-w-wrap px-6 pb-10 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-faint md:px-10">
-        The full walkthrough, with the working files, is available in an interview.
-      </p>
-
-      {/* Next case */}
-      <Link href={`/work/${data.next.slug}`} aria-label={`Next case: ${data.next.title}`} className="group block border-t border-line transition-colors hover:bg-bgalt">
-        <div className="mx-auto flex max-w-wrap flex-col gap-3 px-6 py-16 md:px-10 md:py-24">
-          <span className="font-mono text-[0.72rem] uppercase tracking-[0.18em] text-faint">Next case</span>
-          <span className="flex items-center justify-between gap-4">
-            <span className="font-serif text-3xl text-ink transition-all duration-500 ease-editorial group-hover:translate-x-2 group-hover:text-accent md:text-5xl">
+      <Link href={`/work/${data.next.slug}`} className="group block bg-field text-onfield">
+        <Reveal className="mx-auto flex max-w-wrap items-end justify-between gap-6 px-4 py-16 md:px-6 md:py-24">
+          <span>
+            <span className="block text-lg font-medium opacity-80">Next case</span>
+            <span className="display mt-3 block max-w-[20ch] text-[clamp(1.9rem,4.6vw,4rem)] transition-[font-stretch] duration-700 ease-out [font-stretch:100%] group-hover:[font-stretch:120%]">
               {data.next.title}
             </span>
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-line transition-all duration-500 ease-editorial group-hover:border-accent group-hover:bg-accent group-hover:text-bg md:h-16 md:w-16">
-              <ArrowUpRight className="h-5 w-5 transition-transform duration-500 ease-editorial group-hover:rotate-12" />
-            </span>
           </span>
-        </div>
+          <span className="grid h-14 w-14 shrink-0 place-items-center border-2 border-onfield transition-colors duration-500 group-hover:bg-onfield group-hover:text-field md:h-20 md:w-20" aria-hidden>
+            <ArrowRight size={26} weight="bold" className="transition-transform duration-500 ease-out group-hover:translate-x-1" />
+          </span>
+        </Reveal>
       </Link>
+
+      <Contact />
     </article>
   );
 }

@@ -1,21 +1,22 @@
 import type { Config } from "tailwindcss";
+
+const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        bg: "#12100f", bgalt: "#171412", deep: "#0c0b0a", panel: "#1e1a18",
-        ink: "#f2ece4", muted: "#a79f97", faint: "#8a817a",
-        accent: "#d64f61", accentsoft: "#e0687a", line: "rgba(242,236,228,0.10)"
+        paper: v("paper"), band: v("band"), sheet: v("sheet"),
+        ink: v("ink"), mute: v("mute"), faint: v("faint"),
+        accent: v("accent"), onaccent: v("on-accent"),
+        field: v("field"), onfield: v("on-field"),
+        rule: "var(--rule)", rulesoft: "var(--rule-soft)",
       },
-      fontFamily: {
-        serif: ["var(--font-serif)", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"]
-      },
-      maxWidth: { wrap: "1300px" },
-      transitionTimingFunction: { editorial: "cubic-bezier(.2,.6,.32,1)" }
-    }
+      maxWidth: { wrap: "1400px" },
+      transitionTimingFunction: { out: "cubic-bezier(.16,1,.3,1)" },
+      zIndex: { bars: "60", overlay: "90" },
+    },
   },
-  plugins: []
+  plugins: [],
 } satisfies Config;

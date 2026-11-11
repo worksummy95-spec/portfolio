@@ -1,44 +1,46 @@
 "use client";
+import { useState } from "react";
+import { ArrowUpRight, Check, Copy } from "@phosphor-icons/react";
 import Reveal from "@/components/ui/Reveal";
-import Magnetic from "@/components/ui/Magnetic";
-import AnimatedLink from "@/components/ui/AnimatedLink";
-import KineticHeading from "@/components/ui/KineticHeading";
 import { meta } from "@/lib/content";
-import { ArrowUpRight } from "@/components/ui/Icon";
 
 export default function Contact() {
+  const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(meta.email); setCopied("done"); }
+    catch { setCopied("failed"); }
+    window.setTimeout(() => setCopied("idle"), 2400);
+  };
+
   return (
-    <section id="contact" className="relative overflow-hidden">
-      <div className="relative mx-auto max-w-wrap px-6 py-32 md:px-10 md:py-44">
-      <div aria-hidden className="pointer-events-none absolute bottom-0 left-1/2 h-[50vh] w-[80vh] -translate-x-1/2 rounded-full opacity-30 blur-[130px]"
-        style={{ background: "radial-gradient(circle, rgba(214,79,97,0.16), transparent 60%)" }} />
-      <div className="relative">
-        <Reveal><p className="mb-8 font-mono text-[0.72rem] uppercase tracking-[0.22em] text-accent">Contact</p></Reveal>
-        <KineticHeading
-          as="h2"
-          lines={["Have something complex", "worth making clear?"]}
-          className="max-w-4xl text-balance font-serif text-4xl leading-[1.06] tracking-[-0.02em] text-ink md:text-[clamp(3rem,6vw,6.2rem)] md:leading-[1.02]"
-        />
-        <Reveal delay={0.1}>
-          <div className="mt-16">
-            <Magnetic strength={0.25}>
-              <a href={"mailto:" + meta.email}
-                className="group inline-flex items-center gap-4 font-serif text-2xl text-ink transition-colors hover:text-accent md:text-4xl">
-                {meta.email}
-                <span className="grid h-11 w-11 place-items-center rounded-full border border-line transition-all duration-500 ease-editorial group-hover:border-accent group-hover:bg-accent group-hover:text-bg md:h-14 md:w-14">
-                  <ArrowUpRight className="h-5 w-5 transition-transform duration-500 ease-editorial group-hover:rotate-12" />
-                </span>
-              </a>
-            </Magnetic>
-          </div>
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-1 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted">
-            <AnimatedLink href={meta.linkedin} external className="py-2.5">LinkedIn</AnimatedLink>
-            <AnimatedLink href={meta.resume} external className="py-2.5">Résumé (PDF)</AnimatedLink>
-            <span className="py-2.5 text-faint">{meta.location}</span>
-          </div>
-        </Reveal>
+    <footer id="contact" tabIndex={-1} className="mx-auto max-w-wrap px-4 pt-24 outline-none md:px-6 md:pt-36">
+      <Reveal>
+        <h2 className="display max-w-[18ch] text-[clamp(2.1rem,5.2vw,4.4rem)]">Have a problem nobody has structured yet?</h2>
+        <p className="prose-measure mt-6 text-lg text-mute md:text-xl">
+          I am open to digital strategy and transformation roles, and to the occasional project. The full walkthrough of any case, with the working files, is available in an interview.
+        </p>
+      </Reveal>
+
+      <Reveal className="mt-12 border-y-2 border-ink md:mt-16">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-7 md:py-10">
+          <a href={"mailto:" + meta.email}
+            className="display break-all text-[clamp(1.5rem,5.6vw,5rem)] text-accent transition-[font-stretch,color] duration-700 ease-out [font-stretch:100%] hover:text-ink hover:[font-stretch:118%]">
+            {meta.email}
+          </a>
+          <button type="button" onClick={copy} className="btn shrink-0" aria-live="polite">
+            {copied === "done" ? <Check size={16} weight="bold" aria-hidden /> : <Copy size={16} weight="bold" aria-hidden />}
+            {copied === "done" ? "Copied" : copied === "failed" ? "Copy failed, select it instead" : "Copy address"}
+          </button>
+        </div>
+      </Reveal>
+
+      <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-4 py-8 text-[0.95rem]">
+        <ul className="flex flex-wrap gap-x-8 gap-y-2 font-semibold">
+          <li><a href={meta.linkedin} target="_blank" rel="noreferrer" className="link inline-flex items-center gap-1.5">LinkedIn <ArrowUpRight size={14} weight="bold" aria-hidden /></a></li>
+          <li><a href={meta.resume} target="_blank" rel="noreferrer" className="link inline-flex items-center gap-1.5">Résumé (PDF) <ArrowUpRight size={14} weight="bold" aria-hidden /></a></li>
+        </ul>
+        <p className="text-mute">{meta.name}, {meta.location}. © {new Date().getFullYear()}</p>
       </div>
-      </div>
-    </section>
+    </footer>
   );
 }

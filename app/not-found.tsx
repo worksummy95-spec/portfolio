@@ -1,13 +1,13 @@
 import Link from "next/link";
+import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 
 export default function NotFound() {
   return (
-    <section className="mx-auto flex min-h-[70vh] max-w-wrap flex-col justify-center px-6 md:px-10">
-      <p className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent">404</p>
-      <h1 className="mt-6 font-serif text-4xl text-ink md:text-6xl">This page went off-brief.</h1>
-      <Link href="/" className="mt-8 inline-flex w-fit items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted hover:text-ink">
-        ← Back to work
-      </Link>
+    <section className="mx-auto flex min-h-[calc(100dvh-var(--bar)*2)] max-w-wrap flex-col justify-center px-4 md:px-6">
+      <p className="mono text-accent">#REF!</p>
+      <h1 className="display mt-5 text-[clamp(2.4rem,7vw,5.5rem)]">This cell points at nothing.</h1>
+      <p className="prose-measure mt-6 text-lg text-mute">The page you asked for is not in the register. It may have been moved or merged into another case.</p>
+      <Link href="/" className="btn btn-solid mt-9 w-fit"><ArrowLeft size={16} weight="bold" aria-hidden /> Back to the summary</Link>
     </section>
   );
 }

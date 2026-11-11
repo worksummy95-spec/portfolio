@@ -1,23 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/martian-mono/wdth.css";
 import "./globals.css";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import MotionRoot from "@/components/providers/MotionRoot";
-import Preloader from "@/components/providers/Preloader";
-import ScrollProgress from "@/components/ui/ScrollProgress";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import Chrome from "@/components/chrome/Chrome";
 import { meta, site } from "@/lib/content";
-
-const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif", display: "swap", axes: ["opsz"] });
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 const ogImage = { url: "/og/og-home.png", width: 1200, height: 630, alt: site.title };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: "%s — Sumanth Manjunath" },
+  title: { default: site.title, template: "%s | Sumanth Manjunath" },
   description: site.description,
   applicationName: meta.name,
   keywords: ["Digital Strategy", "Digital Transformation", "Digital Platforms", "Website Governance", "SEO", "Business Process Improvement", "Marketing Operations", "Governance", "AI-assisted systems", "Sumanth Manjunath", "Bengaluru"],
@@ -33,22 +27,30 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = { themeColor: "#12100f", colorScheme: "dark" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eef2ea" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0e1d" },
+  ],
+};
+
+/* Set the theme before first paint: stored choice first, then the system preference. */
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
-      <body className="bg-bg text-ink antialiased" suppressHydrationWarning>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-accent focus:px-5 focus:py-2 focus:font-mono focus:text-[0.72rem] focus:uppercase focus:tracking-[0.16em] focus:text-bg">
+    <html lang="en-IN" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body suppressHydrationWarning>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-14 focus:z-[110] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-onaccent">
           Skip to content
         </a>
         <MotionRoot>
-          <Preloader />
-          <ScrollProgress />
           <SmoothScroll>
-            <Navbar />
-            <main id="main" tabIndex={-1} className="outline-none">{children}</main>
-            <Footer />
+            <Chrome />
+            <main id="main" tabIndex={-1} className="pb-[var(--bar)] pt-[var(--bar)] outline-none">{children}</main>
           </SmoothScroll>
         </MotionRoot>
       </body>

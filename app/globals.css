@@ -2,63 +2,192 @@
 @tailwind components;
 @tailwind utilities;
 
-/* --font-serif / --font-sans / --font-mono are injected on <html> by next/font */
-:root{ --ease:cubic-bezier(.16,1,.3,1); }
-
-*{box-sizing:border-box}
-html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
-body{
-  background:#12100f;color:#f2ece4;font-family:var(--font-sans);
-  line-height:1.62;overflow-x:hidden;
-  font-feature-settings:"kern","liga","calt";
-  letter-spacing:-0.006em;
+/*
+ * The Register: design tokens.
+ * Ledger paper, ballpoint ink, one stamp-pad ultramarine. Everything is a cell,
+ * so every corner is square. Theme is a token swap on <html data-theme>.
+ */
+:root {
+  --paper: 238 242 234;
+  --band: 225 232 220;
+  --sheet: 247 250 244;
+  --ink: 15 20 41;
+  --mute: 66 74 98;
+  --faint: 94 102 124;
+  --accent: 36 44 212;
+  --on-accent: 240 244 236;
+  --field: 36 44 212;
+  --on-field: 240 244 236;
+  --rule: rgb(15 20 41 / 0.16);
+  --rule-soft: rgb(15 20 41 / 0.08);
+  --shadow: 0 24px 48px -28px rgb(15 20 41 / 0.45);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --bar: 2.75rem;
+  color-scheme: light;
 }
-body,a,button{cursor:default}
-a{color:inherit;text-decoration:none}
-::selection{background:#d64f61;color:#12100f}
-:focus-visible{outline:2px solid #d64f61;outline-offset:3px}
+:root[data-theme="dark"] {
+  --paper: 11 14 29;
+  --band: 17 21 42;
+  --sheet: 22 27 52;
+  --ink: 229 236 222;
+  --mute: 170 178 198;
+  --faint: 134 143 168;
+  --accent: 150 158 255;
+  --on-accent: 11 14 29;
+  --field: 36 44 212;
+  --on-field: 240 244 236;
+  --rule: rgb(229 236 222 / 0.18);
+  --rule-soft: rgb(229 236 222 / 0.09);
+  --shadow: 0 24px 48px -24px rgb(0 0 0 / 0.8);
+  color-scheme: dark;
+}
 
-/* ---- Display typography ---- */
-.font-serif{font-optical-sizing:auto;font-feature-settings:"kern","liga","dlig","ss01";letter-spacing:-0.018em}
-h1,h2{letter-spacing:-0.028em}
-.tabular-nums{font-variant-numeric:tabular-nums}
-.text-balance{text-wrap:balance}
-.text-pretty{text-wrap:pretty}
+* { box-sizing: border-box; }
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  scroll-padding-top: calc(var(--bar) + 1.5rem);
+  scrollbar-color: rgb(var(--accent)) rgb(var(--band));
+  scrollbar-width: thin;
+}
+body {
+  margin: 0;
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  font-family: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-stretch: 100%;
+  font-feature-settings: "kern", "liga", "calt";
+  overflow-x: hidden;
+  caret-color: rgb(var(--accent));
+  transition: background-color 0.5s var(--ease), color 0.5s var(--ease);
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+img, video { display: block; max-width: 100%; }
+h1, h2, h3, h4, p, figure, dl, dd, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
 
-/* ---- Lenis smooth scroll ---- */
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
-.lenis.lenis-stopped{overflow:hidden}
+::selection { background: rgb(var(--accent)); color: rgb(var(--on-accent)); }
+:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgb(var(--band)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--accent)); }
 
-/* ---- faint editorial grain ---- */
-body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:140px}
+@layer components {
+/* ---- Type roles ---- */
+.display {
+  font-weight: 640;
+  font-stretch: 112%;
+  letter-spacing: -0.028em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.title {
+  font-weight: 600;
+  font-stretch: 106%;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+/* Column-header voice: condensed, the way a register labels its columns. */
+.colhead {
+  font-weight: 600;
+  font-stretch: 78%;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(var(--faint));
+}
+.mono {
+  font-family: "Martian Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-stretch: 87.5%;
+  font-size: 0.74rem;
+  letter-spacing: -0.01em;
+}
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.prose-measure { max-width: 62ch; text-wrap: pretty; }
 
-/* ---- utilities ---- */
-.hairline{height:1px;background:linear-gradient(90deg,transparent,rgba(242,236,228,.16),transparent)}
-.text-glow{text-shadow:0 0 60px rgba(209,73,91,.25)}
-.mask-fade-r{-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
+/* ---- The selection: a cell outline with its fill handle ---- */
+.cell-select {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgb(var(--accent));
+  pointer-events: none;
+}
+.cell-select::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  background: rgb(var(--accent));
+  outline: 2px solid rgb(var(--paper));
+}
 
+/* Text link: the underline is drawn like a ruled line under a cell. */
+.link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.5s var(--ease), color 0.3s var(--ease);
+}
+.link:hover { background-size: 0% 1px; background-position: 100% 100%; color: rgb(var(--accent)); }
 
-/* sequence flow — a soft light travels through the steps, looping */
-@keyframes seqGlow{0%,16%,100%{opacity:0}5%{opacity:1}}
-.seq-chip{position:relative;isolation:isolate}
-.seq-chip::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:9999px;background:rgba(214,79,97,0.12);box-shadow:0 0 22px -4px rgba(214,79,97,0.5);opacity:0;pointer-events:none;animation:seqGlow 3.4s ease-in-out var(--seq-delay,0s) infinite}
-.seq-chip:hover::before{opacity:0}
+/* Buttons are cells too: square, ruled, and they press. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 3rem;
+  padding: 0 1.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  border: 1.5px solid rgb(var(--ink));
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.15s var(--ease);
+}
+.btn:hover { background: rgb(var(--ink)); color: rgb(var(--paper)); }
+.btn:active { transform: translateY(1px) scale(0.985); }
+.btn-solid { background: rgb(var(--accent)); border-color: rgb(var(--accent)); color: rgb(var(--on-accent)); }
+.btn-solid:hover { background: rgb(var(--ink)); border-color: rgb(var(--ink)); color: rgb(var(--paper)); }
 
-/* image blur-up */
-.img-load{filter:blur(16px);transform:scale(1.04);transition:filter .9s var(--ease),transform .9s var(--ease)}
-.img-ready{filter:blur(0);transform:scale(1)}
+}
 
-/* custom accent scrollbar */
-::-webkit-scrollbar{width:10px}
-::-webkit-scrollbar-track{background:#0c0b0a}
-::-webkit-scrollbar-thumb{background:#2a2522;border-radius:99px;border:2px solid #0c0b0a}
-::-webkit-scrollbar-thumb:hover{background:#d64f61}
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
 
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important;animation-iteration-count:1!important}
-  body::after{display:none}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* A stamp lands: slightly oversized, then it settles into the paper. */
+@keyframes stamp-in {
+  0% { opacity: 0; transform: scale(1.5) rotate(-4deg); filter: blur(2px); }
+  60% { opacity: 1; transform: scale(0.96) rotate(0.5deg); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Without motion (or without JS) the register is simply shown structured. */
+@media (prefers-reduced-motion: reduce) {
+  .scatter { transform: none !important; }
+  .scatter-fade { opacity: 1 !important; animation: none !important; }
 }

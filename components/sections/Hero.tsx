@@ -1,121 +1,134 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import KineticHeading from "@/components/ui/KineticHeading";
-import Magnetic from "@/components/ui/Magnetic";
-import AnimatedLink from "@/components/ui/AnimatedLink";
-import { ArrowRight } from "@/components/ui/Icon";
-import { hero, meta } from "@/lib/content";
-import { useCanAnimate } from "@/hooks/useCanAnimate";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowDown, ArrowRight, FileText } from "@phosphor-icons/react";
+import Stamps from "@/components/ui/Stamp";
+import { hero, meta, register } from "@/lib/content";
+
+/*
+ * The hero is the claim, demonstrated. Four real problems arrive as loose
+ * fragments and settle into a register: as found, what was built, the evidence,
+ * the status. The switch replays it.
+ */
+
+/* Where each cell sits before it is structured: [x in vw, y in px, rotation]. Fixed, so server and client agree. */
+const LOOSE: [number, number, number][][] = [
+  [[-5, 34, -6], [8, -58, 4], [-12, 26, 9]],
+  [[11, -28, 5], [-8, 52, -8], [6, -16, -4]],
+  [[-9, -46, 7], [12, 30, -5], [-4, 62, 7]],
+  [[7, -78, -9], [-11, -24, 4], [9, -54, -7]],
+];
+const spring = { type: "spring", stiffness: 120, damping: 17, mass: 0.9 } as const;
+const COLS = "lg:grid-cols-[3rem_minmax(0,1.3fr)_minmax(0,1.3fr)_minmax(0,1fr)_17rem_3rem]";
+
+function Cell({ at, sorted, order, className, children }:
+  { at: [number, number, number]; sorted: boolean; order: number; className: string; children: React.ReactNode }) {
+  return (
+    <motion.span
+      className={"scatter block will-change-transform " + className}
+      initial={{ x: `${at[0]}vw`, y: at[1], rotate: at[2] }}
+      animate={sorted ? { x: "0vw", y: 0, rotate: 0 } : { x: `${at[0]}vw`, y: at[1], rotate: at[2] }}
+      transition={{ ...spring, delay: sorted ? order * 0.035 : 0 }}>
+      {children}
+    </motion.span>
+  );
+}
 
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const canAnim = useCanAnimate();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const yUp = useTransform(scrollYProgress, [0, 1], [0, -70]);
-  const yDown = useTransform(scrollYProgress, [0, 1], [0, 40]);
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const [sorted, setSorted] = useState(false);
+  const [hover, setHover] = useState<number | null>(null);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setSorted(true), 900);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  const fade = "scatter-fade transition-opacity duration-700 ease-out " + (sorted ? "opacity-100" : "opacity-0");
 
   return (
-    <section ref={ref} className="relative overflow-hidden pt-32 pb-20 md:pt-32 md:pb-24">
-      <div aria-hidden className="pointer-events-none absolute -top-1/4 right-[-10%] h-[70vh] w-[70vh] rounded-full opacity-40 blur-[120px]"
-        style={{ background: "radial-gradient(circle, rgba(214,79,97,0.16), transparent 60%)" }} />
-
-      <div className="relative mx-auto grid max-w-wrap gap-14 px-6 md:grid-cols-[1.15fr_0.85fr] md:items-end md:gap-16 md:px-10">
-        <motion.div style={canAnim ? { y: yUp } : undefined}>
-          <motion.p
-            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
-            className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-            <span className="relative mr-1 h-11 w-11 shrink-0 overflow-hidden rounded-full ring-1 ring-white/10 md:hidden">
-              <Image src={hero.photo.src} alt="" fill sizes="44px" className="object-cover object-[50%_28%]" priority />
+    <section id="top" tabIndex={-1} className="relative flex min-h-[calc(100dvh-var(--bar)*2)] flex-col justify-between overflow-hidden outline-none">
+      <div className="mx-auto grid w-full max-w-wrap gap-8 px-4 pt-10 md:px-6 md:pt-14 lg:grid-cols-12 lg:gap-6">
+        <h1 className="display text-[clamp(2.5rem,5.75vw,5.25rem)] lg:col-span-9">
+          {["I bring structure to", "complex business and", "digital problems."].map((line, i) => (
+            <span key={line} className="block overflow-hidden pb-[0.06em]">
+              <motion.span className="block" initial={{ y: "108%" }} animate={{ y: 0 }}
+                transition={{ duration: 1, delay: 0.08 + i * 0.09, ease: [0.16, 1, 0.3, 1] }}>
+                {i === 0 ? (
+                  <>
+                    I bring{" "}
+                    <span className={"text-accent transition-[font-stretch,font-weight] duration-[1400ms] ease-out " + (sorted ? "[font-stretch:125%] [font-weight:760]" : "[font-stretch:62%] [font-weight:300]")}>
+                      structure
+                    </span>{" "}
+                    to
+                  </>
+                ) : line}
+              </motion.span>
             </span>
-            <span className="hidden h-1.5 w-1.5 rounded-full bg-accent md:inline-block" />
-            <span className="font-serif text-xl tracking-tight text-ink md:text-2xl">{meta.name}</span>
-            <span className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-faint">/ {meta.role}</span>
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.9, delay: 0.25 }}
-            className="mb-6 font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.2em] text-accent">
-            {hero.eyebrow}
-          </motion.p>
-
-          <KineticHeading
-            lines={hero.headline} accentLast immediate delay={0.35}
-            className="text-balance font-serif text-[12.5vw] leading-[1.02] tracking-[-0.03em] text-ink sm:text-6xl md:text-[clamp(3rem,5.2vw,5rem)] md:leading-[0.98]"
-          />
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.85 }}
-            className="mt-7 max-w-xl text-pretty text-lg leading-relaxed text-muted">
-            {hero.sub}
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.95 }}
-            className="mt-4 max-w-xl border-l border-accent/50 pl-4 text-pretty text-[0.95rem] leading-relaxed text-ink/85">
-            {hero.current}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 1.05 }}
-            className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Magnetic strength={0.4}>
-              <a href="#work"
-                className="group inline-flex items-center gap-3 rounded-full border border-line px-6 py-3 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink transition-colors hover:border-accent hover:text-accent">
-                View selected work
-                <ArrowRight className="h-4 w-4 transition-transform duration-500 ease-editorial group-hover:translate-x-1" />
-              </a>
-            </Magnetic>
-            <AnimatedLink href={meta.resume} external className="py-2 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted">
-              Résumé
-            </AnimatedLink>
-            <AnimatedLink href={meta.linkedin} external className="py-2 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted">
-              LinkedIn
-            </AnimatedLink>
-          </motion.div>
-
-          {/* Compact evidence line — each item links to its case */}
-          <motion.ul
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.9, delay: 1.2 }}
-            aria-label="Selected evidence"
-            className="mt-8 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-5 sm:grid-cols-4">
-            {hero.proof.map((p) => (
-              <li key={p.value}>
-                <Link href={p.href} className="group block">
-                  <span className="block font-serif text-2xl leading-none tabular-nums text-ink transition-colors group-hover:text-accentsoft md:text-[1.7rem]">{p.value}</span>
-                  <span className="mt-1.5 block text-[0.8rem] leading-snug text-muted">{p.label}</span>
-                </Link>
-              </li>
-            ))}
-          </motion.ul>
-        </motion.div>
-
-        {/* Portrait */}
-        <motion.div style={canAnim ? { y: yDown } : undefined} className="hidden md:block md:self-center">
-          <motion.figure
-            initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="relative m-0 ml-auto w-full max-w-[380px] overflow-hidden rounded-[3px] ring-1 ring-white/[0.06]"
-            style={{ aspectRatio: "4/5", boxShadow: "0 40px 90px -40px rgba(0,0,0,.85)" }}>
-            <Image src={hero.photo.src} alt={hero.photo.alt} fill priority sizes="(max-width:768px) 1px, 400px"
-              className="object-cover object-[50%_45%] grayscale-[15%]" />
-            <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/55 via-transparent to-transparent" />
-          </motion.figure>
+          ))}
+        </h1>
+        <motion.div className="flex flex-col gap-6 lg:col-span-3 lg:justify-end lg:pb-2"
+          initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.45 }}>
+          <p className="max-w-[40ch] text-lg leading-snug text-mute">{hero.short}</p>
+          <div className="flex flex-wrap gap-3">
+            <a href="#work" className="btn btn-solid">See the work <ArrowDown size={16} weight="bold" aria-hidden /></a>
+            <a href={meta.resume} target="_blank" rel="noreferrer" className="btn"><FileText size={16} weight="bold" aria-hidden /> Résumé</a>
+          </div>
         </motion.div>
       </div>
 
-      <motion.div style={canAnim ? { opacity: fade } : undefined}
-        className="mx-auto mt-14 flex max-w-wrap items-center gap-3 px-6 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-faint md:px-10">
-        <span className="relative h-8 w-px overflow-hidden bg-line">
-          <motion.span className="absolute inset-x-0 top-0 h-3 bg-accent"
-            animate={canAnim ? { y: [-12, 32] } : undefined}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }} />
-        </span>
-        Scroll to explore
-      </motion.div>
+      <div className="mx-auto mt-12 w-full max-w-wrap px-4 pb-6 md:px-6 lg:mt-10">
+        <div className="mb-3 flex items-end justify-between gap-4">
+          <p className="max-w-[34ch] text-sm leading-snug text-mute md:max-w-none">Four problems, as I found them and as I left them.</p>
+          <div role="group" aria-label="Register view" className="relative flex shrink-0 border border-ink text-sm font-semibold">
+            {[["As found", false], ["Structured", true]].map(([label, value]) => (
+              <button key={String(label)} type="button" aria-pressed={sorted === value} onClick={() => setSorted(value as boolean)}
+                className={"relative z-10 h-9 cursor-pointer px-3 transition-colors duration-300 " + (sorted === value ? "text-paper" : "text-ink hover:text-accent")}>
+                {sorted === value && <motion.span layoutId="view-pill" className="absolute inset-0 -z-10 bg-ink" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className={"hidden gap-x-4 border-b-2 border-ink pb-2 lg:grid " + COLS + " " + fade} aria-hidden>
+          <span className="colhead pl-3">No.</span>
+          <span className="colhead">As found</span>
+          <span className="colhead">What I built</span>
+          <span className="colhead">Evidence</span>
+          <span className="colhead">Status</span>
+          <span />
+        </div>
+
+        <ol onMouseLeave={() => setHover(null)}>
+          {register.map((row, r) => (
+            <li key={row.href} className="relative">
+              <span aria-hidden className={"absolute inset-0 border-b border-rule " + (r % 2 === 0 ? "bg-band/70 " : "") + fade} />
+              <Link href={row.href} onMouseEnter={() => setHover(r)} onFocus={() => setHover(r)} onBlur={() => setHover(null)}
+                className={"group relative grid gap-x-4 gap-y-1.5 px-3 py-4 outline-none lg:items-center lg:px-0 lg:py-[1.15rem] " + COLS}>
+                {hover === r && sorted && <motion.span layoutId="row-select" className="cell-select hidden lg:block" transition={{ type: "spring", stiffness: 480, damping: 40 }} />}
+                <span className={"mono num hidden pl-3 text-faint lg:block " + fade}>{String(r + 1).padStart(2, "0")}</span>
+                <Cell at={LOOSE[r][0]} sorted={sorted} order={r * 3} className="text-[0.95rem] leading-snug text-mute">
+                  <span className="sr-only">As found: </span>{row.found}
+                </Cell>
+                <Cell at={LOOSE[r][1]} sorted={sorted} order={r * 3 + 1} className="text-[1.05rem] font-semibold leading-snug">
+                  <span className="sr-only">Built: </span>{row.built}
+                </Cell>
+                <Cell at={LOOSE[r][2]} sorted={sorted} order={r * 3 + 2} className="num text-[1.05rem] font-semibold leading-snug text-accent">
+                  <span className="sr-only">Evidence: </span>{row.evidence}
+                </Cell>
+                <span className={"scatter-fade mt-1 block origin-left lg:mt-0 " + (sorted ? "" : "opacity-0")}
+                  style={sorted ? { animation: `stamp-in 0.6s ${0.75 + r * 0.12}s var(--ease) both` } : undefined}>
+                  <Stamps status={row.status} />
+                </span>
+                <span className={"hidden place-self-center text-mute transition-transform duration-500 ease-out group-hover:translate-x-1 group-hover:text-accent lg:block " + fade} aria-hidden>
+                  <ArrowRight size={18} weight="bold" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }

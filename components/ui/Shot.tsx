@@ -2,14 +2,13 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { useCanAnimate } from "@/hooks/useCanAnimate";
+import { ArrowsOutSimple, X } from "@phosphor-icons/react";
 import type { Img } from "@/lib/content";
 
-export default function Shot({ img, className = "", priority = false, index, sizes = "(max-width:768px) 100vw, 60vw" }:
-  { img: Img; className?: string; priority?: boolean; index?: string; sizes?: string }) {
+/* An image that opens in a lightbox. Focus moves in on open and back out on close. */
+export default function Shot({ img, className = "", priority = false, sizes = "(max-width:768px) 100vw, 60vw" }:
+  { img: Img; className?: string; priority?: boolean; sizes?: string }) {
   const [open, setOpen] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  const canAnim = useCanAnimate();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -25,70 +24,39 @@ export default function Shot({ img, className = "", priority = false, index, siz
 
   return (
     <>
-      <figure className={"group relative m-0 " + className}>
-        <motion.button
-          ref={triggerRef} type="button" onClick={() => setOpen(true)} aria-label={"View larger: " + img.alt}
-          className="relative block w-full overflow-hidden rounded-[3px] bg-panel ring-1 ring-white/[0.05] cursor-zoom-in"
+      <figure className={className}>
+        <motion.button ref={triggerRef} type="button" onClick={() => setOpen(true)} aria-label={"View larger: " + img.alt}
+          className="group relative block w-full cursor-zoom-in overflow-hidden border border-rule bg-band"
           style={{ aspectRatio: img.ratio || "16/10" }}
-          initial={canAnim ? { clipPath: "inset(0 0 100% 0)" } : undefined}
-          whileInView={canAnim ? { clipPath: "inset(0 0 0% 0)" } : undefined}
-          viewport={{ once: true, margin: "-8% 0px" }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-        >
+          initial={{ clipPath: "inset(0 0 100% 0)" }} whileInView={{ clipPath: "inset(0 0 0% 0)" }}
+          viewport={{ once: true, margin: "-6% 0px" }} transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}>
           <Image src={img.src} alt={img.alt} fill priority={priority} sizes={sizes}
-            onLoad={() => setLoaded(true)}
-            className={"object-cover transition-transform duration-[1.3s] ease-editorial group-hover:scale-[1.04] " + (loaded ? "img-ready" : "img-load")} />
-          <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-          {/* expand affordance */}
-          <span className="pointer-events-none absolute right-3 top-3 flex h-8 w-8 translate-y-1 items-center justify-center rounded-full bg-bg/70 text-ink opacity-0 backdrop-blur-sm transition-all duration-500 ease-editorial group-hover:translate-y-0 group-hover:opacity-100">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden>
-              <path d="M15 3h6v6" /><path d="M9 21H3v-6" /><path d="M21 3l-7 7" /><path d="M3 21l7-7" />
-            </svg>
+            className="object-cover transition-transform duration-[1.3s] ease-out group-hover:scale-[1.035]" />
+          <span aria-hidden className="absolute right-0 top-0 grid h-9 w-9 translate-x-full place-items-center bg-accent text-onaccent transition-transform duration-500 ease-out group-hover:translate-x-0 group-focus-visible:translate-x-0">
+            <ArrowsOutSimple size={16} weight="bold" />
           </span>
         </motion.button>
-        {(img.cap || index) && (
-          <figcaption className="mt-3 flex items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-faint">
-            {index && <span className="text-accent tabular-nums">{index}</span>}
-            {img.cap && <span>{img.cap}</span>}
-          </figcaption>
-        )}
+        {img.cap && <figcaption className="mt-2.5 text-sm text-mute">{img.cap.replace(" / ", ": ")}</figcaption>}
       </figure>
 
       <AnimatePresence>
         {open && (
-          <motion.div
-            className="fixed inset-0 z-[90] flex flex-col bg-deep/90"
-            onClick={() => setOpen(false)}
-            initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            animate={{ opacity: 1, backdropFilter: "blur(14px)" }}
-            exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            transition={{ duration: 0.35 }}
-            role="dialog" aria-modal="true" aria-label={img.alt}
-          >
-            {/* top bar */}
-            <div className="flex items-center justify-between px-6 py-5 md:px-10" onClick={(e) => e.stopPropagation()}>
-              <span className="flex items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">
-                {index && <span className="text-accent">{index}</span>}
-                <span className="max-w-[60vw] truncate">{img.cap || img.alt}</span>
-              </span>
-              <button ref={closeRef} onClick={() => setOpen(false)} aria-label="Close image"
-                className="group flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink">
-                Close
-                <span className="grid h-8 w-8 place-items-center rounded-full border border-line transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-bg">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" className="h-4 w-4" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
-                </span>
+          <motion.div className="fixed inset-0 z-overlay flex flex-col bg-paper/95 backdrop-blur-md" onClick={() => setOpen(false)}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}
+            role="dialog" aria-modal="true" aria-label={img.alt}>
+            <div className="flex h-[var(--bar)] items-stretch justify-between border-b border-rule" onClick={(e) => e.stopPropagation()}>
+              <span className="flex min-w-0 items-center px-4 text-sm font-medium md:px-6"><span className="truncate">{img.cap?.replace(" / ", ": ") || img.alt}</span></span>
+              <button ref={closeRef} onClick={() => setOpen(false)} className="flex shrink-0 cursor-pointer items-center gap-2 bg-ink px-4 text-sm font-semibold text-paper transition-colors hover:bg-accent hover:text-onaccent">
+                Close <X size={16} weight="bold" aria-hidden />
               </button>
             </div>
-            {/* image */}
-            <div className="flex flex-1 items-center justify-center px-6 pb-10 md:px-16">
-              <motion.figure className="relative m-0 flex max-h-full max-w-6xl flex-col items-center"
-                onClick={(e) => e.stopPropagation()}
-                initial={{ scale: 0.88, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.92, opacity: 0 }}
-                transition={{ default: { type: "spring", stiffness: 240, damping: 20, mass: 0.9 }, opacity: { duration: 0.3 } }}>
+            <div className="flex min-h-0 flex-1 items-center justify-center p-4 md:p-10">
+              <motion.div className="flex max-h-full" onClick={(e) => e.stopPropagation()}
+                initial={{ scale: 0.94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.96, opacity: 0 }}
+                transition={{ type: "spring", stiffness: 260, damping: 26 }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img.src} alt={img.alt} className="max-h-[80vh] w-auto rounded-[3px] object-contain ring-1 ring-white/10 shadow-2xl" />
-                {img.cap && <figcaption className="mt-4 text-center font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">{img.cap}</figcaption>}
-              </motion.figure>
+                <img src={img.src} alt={img.alt} className="max-h-[calc(100dvh-8rem)] w-auto border border-rule object-contain shadow-[var(--shadow)]" />
+              </motion.div>
             </div>
           </motion.div>
         )}

@@ -1,18 +1,14 @@
-# Sumanth Manjunath — Portfolio v2 (Next.js)
+# Sumanth Manjunath: Portfolio v3, "The Register" (Next.js)
 
-Second-generation portfolio: **Digital Strategy & Transformation**, with brand and
-communications as a supporting pillar. Built as a controlled evolution of the live
-portfolio: same Warm Ink palette, Fraunces / Inter / JetBrains Mono, Lenis smooth
-scroll, Framer Motion reveals, and case-study engine. New information architecture,
-positioning, case studies, systems layer, routing/SEO and production hardening.
-
-This is a **separate project**. It does not share a Vercel project, domain or DNS
-with the live site at sumanthm.co.in.
+A full visual redesign on the `v3-redesign` branch. Content, routes, redirects and SEO are
+carried over from v2; the look, layout and motion are new. See `DESIGN.md` for the system
+and `PRODUCT.md` for the brief. `main` and the live site at sumanthm.co.in are untouched.
 
 ## Stack
 - Next.js 15 (App Router, fully static: 6 SSG case pages) · React 18 · TypeScript (strict)
-- Tailwind CSS 3.4 (tokens in `tailwind.config.ts`)
-- Framer Motion (reveals, kinetic headings, transitions) · Lenis (smooth scroll)
+- Tailwind CSS 3.4 (colour tokens are CSS variables in `app/globals.css`, light and dark)
+- Archivo Variable and Martian Mono, self-hosted via Fontsource
+- Framer Motion, Lenis (smooth scroll), Phosphor icons
 - All motion respects `prefers-reduced-motion`
 
 ## Run
@@ -26,32 +22,15 @@ npm run build && npm start
 
 ## Structure
 ```
-app/
-  layout.tsx              metadata (canonical sumanthm.co.in), fonts, providers
-  page.tsx                homepage + Person/WebSite JSON-LD
-  work/[slug]/page.tsx    case route: static params, per-case metadata, CreativeWork + Breadcrumb JSON-LD
-  sitemap.ts robots.ts    SEO (custom domain only)
-  icon.svg apple-icon.png favicon set
-lib/content.ts            SINGLE SOURCE OF TRUTH — copy, cases, systems, redirects
-next.config.ts            301/308 legacy redirects (from lib/content.ts) + security headers
+app/                      layout (fonts, theme script, chrome), homepage, case route, sitemap, robots
+lib/content.ts            SINGLE SOURCE OF TRUTH: copy, cases, systems, register rows, redirects
 components/
-  sections/  Hero · HowIWork · SelectedWork · Systems · Capabilities · Experience · POV · Contact
-  case/      CaseStudy (overview band: context/role/status/evidence + chapter rail + next case)
-  ui/        Blocks (statement, para, heading, sequence, stack, image, split, pair, wall,
-             essay, gallery, metrics, status) · Shot (lightbox) · Reveal · KineticHeading …
-  seo/       JsonLd
-public/
-  assets/cases-v2/        six text-free case cover diagrams (generated)
-  og/                     Open Graph images, 1200×630 (generated)
-scripts/
-  make-covers.py          regenerates the case covers
-  make-og.py              regenerates the OG images (needs Playwright + Chromium)
-docs/                     Blueprint + Phase 1–5 notes + v2 build/QA record
+  chrome/    Chrome (formula bar + sheet tabs)
+  sections/  Hero, Method, Work, Legend, Systems, Builds, Record, Capabilities, Pov, Contact
+  case/      CaseStudy (case record, chapters, next case)
+  ui/        Blocks, Shot (lightbox), SocialWall, Stamp, Reveal
+scripts/make-og.mjs       regenerates the Open Graph images and the Apple icon
 ```
-
-## Homepage order
-Hero → How I Work (Diagnose / Build / Improve) → Selected Work → Operating Systems →
-Capabilities → Experience → Point of View → Contact
 
 ## Routes
 | Route | Case |

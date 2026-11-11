@@ -1,7 +1,7 @@
 /*
  * Single source of truth for all portfolio copy, case data and asset paths.
  *
- * Second-generation content model (Blueprint V1.0 → Phases 1–5):
+ * Second-generation content model (Blueprint V1.0, Phases 1 to 5):
  * positioning is Digital Strategy & Transformation; brand and communications
  * remain a supporting pillar.
  *
@@ -59,7 +59,7 @@ export const statusVocabulary = ["Built", "Validated", "Specified", "Framework",
 
 export const site = {
   url: "https://sumanthm.co.in",
-  title: "Sumanth Manjunath — Digital Strategy & Transformation",
+  title: "Sumanth Manjunath | Digital Strategy & Transformation",
   description:
     "Digital Strategy & Transformation professional with experience across digital platforms, marketing operations, business process improvement, governance and AI-enabled systems.",
 };
@@ -77,33 +77,34 @@ export const hero = {
   eyebrow: "Platforms · SEO & Growth · Process & Governance · AI & Adoption · Brand",
   headline: ["I bring structure to", "complex business", "and digital problems."],
   sub: "Strategies, systems and improvement roadmaps across digital platforms, SEO and growth, process and governance, AI-enabled tools, and brand and communications.",
+  short: "Strategy, systems and governance across digital platforms, growth, operations and AI-enabled tools. Currently at Jindal Aluminium, Bengaluru.",
   photo: { src: "/assets/global/sumanth-portrait-2026.jpg", alt: "Sumanth Manjunath" },
   current: "Currently at Jindal Aluminium, where my remit grew from brand and communications into digital platforms, operations and governance across the group's four entities.",
   proof: [
     { value: "+65%", label: "Organic traffic, YoY", ctx: "JNI · SEO & growth", href: "/work/digital-strategy-seo-growth" },
     { value: "+419%", label: "Checkouts, 21 → 109", ctx: "Jindal Herbals · Google Ads", href: "/work/digital-commerce-performance" },
-    { value: "4–6h", label: "ORM response time, down from 24h+", ctx: "JAL · Reputation", href: "/work/brand-communications-reputation" },
+    { value: "4-6h", label: "ORM response time, down from 24h+", ctx: "JAL · Reputation", href: "/work/brand-communications-reputation" },
     { value: "9", label: "Control trackers in Audit OS", ctx: "Deloitte internal audit", href: "/work/business-process-improvement-governance" },
   ],
 };
 
-/* How I Work — Diagnose → Build → Improve */
+/* How I Work: Diagnose → Build → Improve */
 export const approach = {
   intro:
     "I move from evidence to structure: understand the problem, build the system that addresses it, then put the measurement and review loop in place so it keeps improving.",
   steps: [
     {
-      kw: "01 · Diagnose", h: "Frame the problem",
+      kw: "Diagnose", h: "Frame the problem",
       flow: ["Understand the problem", "Audit current state", "Find structural gaps", "Prioritise"],
       p: "Start with the business problem, the evidence and the constraints. Audit what exists, then reduce a complex situation to the few decisions that matter.",
     },
     {
-      kw: "02 · Build", h: "Make the structure",
+      kw: "Build", h: "Make the structure",
       flow: ["Strategy", "Framework / system", "Workflow", "Coordinate implementation"],
       p: "Turn the diagnosis into a strategy, framework, roadmap or operating model. Then coordinate the people, vendors and teams who implement it.",
     },
     {
-      kw: "03 · Improve", h: "Close the loop",
+      kw: "Improve", h: "Close the loop",
       flow: ["Measure outcomes", "Review", "Govern", "Refine"],
       p: "Define what evidence would show a change, keep the information current, and build the review mechanism so the system improves after launch.",
     },
@@ -116,7 +117,7 @@ export const work = [
   { slug: "digital-commerce-performance", featured: true, metric: { value: "+419%", label: "Checkouts, 21 → 109" }, proof: "Checkouts 21 → 109 · add-to-carts 77 → 385", n: "03", mode: "Grow", title: "Digital Commerce & Performance", client: "Jindal Herbals · Ecommerce", desc: "Using structured campaign optimisation, tracking and performance evidence to improve the ecommerce funnel.", img: "/assets/cases-v2/03-cover.svg" },
   { slug: "business-process-improvement-governance", featured: true, metric: { value: "9", label: "Control trackers behind a Deloitte audit" }, proof: "9-tracker Audit OS · Deloitte audit, final stage", n: "04", mode: "Systemise", title: "Business Process Improvement & Governance", client: "Audit · Operations · Control", desc: "Designing operating systems, trackers and control structures for complex business workflows.", img: "/assets/cases-v2/04-cover.svg" },
   { slug: "digital-product-ai-adoption", proof: "68 UAT test cases · 67-question AI search bank", n: "05", mode: "Translate", title: "Digital Product, AI & Adoption Systems", client: "Policy · UAT · AI-assisted workflows", desc: "Translating business requirements into testable digital products, validation structures and adoption support.", img: "/assets/cases-v2/05-cover.svg" },
-  { slug: "brand-communications-reputation", featured: true, metric: { value: "4–6h", label: "ORM response time, down from 24h+" }, visual: { src: "/assets/case-01/brand-cover.jpg", pos: "50% 50%" }, proof: "ORM response 24h+ → 4–6h · +75% engagement", n: "06", mode: "Narrate", title: "Brand, Communications & Reputation", client: "JAL · Brand · PR · ORM", desc: "Building brand systems and public narratives that make complex organisations easier to understand and trust.", img: "/assets/cases-v2/06-cover.svg" },
+  { slug: "brand-communications-reputation", featured: true, metric: { value: "4-6h", label: "ORM response time, down from 24h+" }, visual: { src: "/assets/case-01/brand-cover.jpg", pos: "50% 50%" }, proof: "ORM response 24h+ → 4-6h · +75% engagement", n: "06", mode: "Narrate", title: "Brand, Communications & Reputation", client: "JAL · Brand · PR · ORM", desc: "Building brand systems and public narratives that make complex organisations easier to understand and trust.", img: "/assets/cases-v2/06-cover.svg" },
 ];
 
 /* Operating systems. Tier 1 = documented systems with an architecture.
@@ -128,7 +129,7 @@ export const systems = [
   { status: "System initiative · Build", name: "BOASMS", full: "Brand Operations Asset & Subscription Management System", p: "Subscriptions, vendors, renewals, invoices, budgets and digital assets, pulled out of scattered sheets and inboxes into one governed system.", note: "Build in progress", label: "System architecture", nodes: ["Subscriptions", "Vendors", "Renewals", "Invoices", "Budgets", "Digital assets", "Governance"] },
 ];
 
-/* Governance layer — shown compactly: named with a status, no filler descriptions. */
+/* Governance layer, shown compactly: named with a status, no filler descriptions. */
 export const governanceLayer = [
   { name: "Website Governance", status: "Built · Validated", href: "/work/enterprise-digital-platform-governance" },
   { name: "Marketing Operations", status: "Coordinated" },
@@ -203,7 +204,7 @@ export const builds: Build[] = [
   },
 ];
 
-/* Capabilities — six groups (Blueprint §8), carrying the prioritised capability list. */
+/* Capabilities: six groups (Blueprint §8), carrying the prioritised capability list. */
 export const capabilities = [
   { n: "01", h: "Strategy", items: ["Digital Strategy", "Digital Transformation", "Market & competitor research"] },
   { n: "02", h: "Platforms", items: ["Digital Platforms", "Website Governance", "UX / information architecture"] },
@@ -215,9 +216,9 @@ export const capabilities = [
 
 export const experience = {
   arc: [
-    { yr: "2017", org: "Zerozilla Technologies", role: "Digital Marketing Executive · Oct 2017 – Oct 2020", p: "Performance marketing, SEO, paid search and content across multiple client accounts. This is where I learned to measure things.", scope: ["Performance marketing", "SEO / SEM", "Content"] },
-    { yr: "2020", org: "Jindal Naturecure Institute", role: "Digital Marketing & Corporate Communication · Oct 2020 – Jun 2022", p: "Integrated content, digital marketing, analytics and communication across health and wellness initiatives, including website and SEO work.", scope: ["Website & SEO", "Analytics", "Digital marketing", "Communications"] },
-    { yr: "2022", org: "Jindal Aluminium Limited", role: "Assistant Manager – Brand Marketing & Corporate Communications · Jun 2022 – Present", p: "The remit widened from brand and communications into digital platforms, SEO, analytics, marketing operations, audit coordination, process improvement and technology-business initiatives across the group's entities.", scope: ["Digital platforms", "Governance", "Operations", "Process improvement", "AI-assisted systems", "Brand & reputation"] },
+    { yr: "2017", org: "Zerozilla Technologies", role: "Digital Marketing Executive", dates: "Oct 2017 to Oct 2020", p: "Performance marketing, SEO, paid search and content across multiple client accounts. This is where I learned to measure things.", scope: ["Performance marketing", "SEO / SEM", "Content"] },
+    { yr: "2020", org: "Jindal Naturecure Institute", role: "Digital Marketing & Corporate Communication", dates: "Oct 2020 to Jun 2022", p: "Integrated content, digital marketing, analytics and communication across health and wellness initiatives, including website and SEO work.", scope: ["Website & SEO", "Analytics", "Digital marketing", "Communications"] },
+    { yr: "2022", org: "Jindal Aluminium Limited", role: "Assistant Manager, Brand Marketing & Corporate Communications", dates: "Jun 2022 to present", p: "The remit widened from brand and communications into digital platforms, SEO, analytics, marketing operations, audit coordination, process improvement and technology-business initiatives across the group's entities.", scope: ["Digital platforms", "Governance", "Operations", "Process improvement", "AI-assisted systems", "Brand & reputation"] },
   ],
   note: "The role expanded with the problem.",
   about: {
@@ -237,6 +238,41 @@ export const pov = {
     { n: "03", h: "Label the status honestly", p: "A framework is not an implementation and a plan is not a result. Saying which is which keeps decisions sound, and keeps you credible." },
   ],
 };
+
+/* ------------------------------------------------------------------ *
+ * V3 "Register" additions. Every row restates facts already present in
+ * the case data above; nothing here is a new claim.
+ * ------------------------------------------------------------------ */
+
+/* Hero register: the problem as found, the structure built, the evidence, the status. */
+export const register = [
+  { found: "Website facts in 241 places, no named owner", built: "Key Data Register of 40 critical data points", evidence: "32 corrections structured", status: "Built · Validated", href: "/work/enterprise-digital-platform-governance" },
+  { found: "Ad clicks counted, checkouts invisible", built: "UTM tracking and campaign structure", evidence: "Checkouts 21 → 109", status: "Coordinated · Measured", href: "/work/digital-commerce-performance" },
+  { found: "Audit requests living in email and memory", built: "Audit OS with 9 control trackers", evidence: "Deloitte audit at final stage", status: "Built · Validated", href: "/work/business-process-improvement-governance" },
+  { found: "Search traffic with no growth plan", built: "GA4 diagnosis and a 25-task SEO roadmap", evidence: "+65% organic traffic, YoY", status: "Measured · Roadmap", href: "/work/digital-strategy-seo-growth" },
+];
+
+/* What each status label means on this site. Wording to be confirmed by Sumanth. */
+export const statusGlossary = [
+  { status: "Built", means: "It exists and it works." },
+  { status: "Validated", means: "Tested, or used in a real process." },
+  { status: "Measured", means: "A reported number. No causal claim attached." },
+  { status: "Coordinated", means: "Delivered through teams and vendors I coordinated." },
+  { status: "Specified", means: "Designed in detail. Not built yet." },
+  { status: "Framework", means: "A structure to work from. Not an implementation." },
+  { status: "Roadmap", means: "Planned and sequenced. Not done." },
+];
+
+/* Sheet tabs (homepage sections) and the formula each one shows in the top bar. */
+export const sheets = [
+  { id: "top", tab: "Summary", fx: "=STRUCTURE(complex_problems)" },
+  { id: "how", tab: "Method", fx: "=DIAGNOSE() -> BUILD() -> IMPROVE()" },
+  { id: "work", tab: "Work", fx: "=FILTER(cases, evidence = TRUE)" },
+  { id: "systems", tab: "Systems", fx: "=TRACE(request, evidence, action)" },
+  { id: "builds", tab: "Builds", fx: "=LIST(things_i_built)" },
+  { id: "experience", tab: "Record", fx: "=SORT(career, year)" },
+  { id: "contact", tab: "Contact", fx: "=MAILTO(sumanth)" },
+];
 
 const V = "/assets/cases-v2";
 const S = "/assets/social/media";
@@ -474,7 +510,7 @@ export const cases: Case[] = [
       "Measured brand visibility: +65%",
       "Measured social engagement: +75%",
       "Measured online sentiment: +40%",
-      "ORM response time reduced from 24+ hours to 4–6 hours",
+      "ORM response time reduced from 24+ hours to 4 to 6 hours",
     ],
     cover: { src: `${V}/06-cover.svg`, alt: "Diagram: concentric rings radiating from one brand core to its publics", ratio: "16/10" },
     next: { slug: "enterprise-digital-platform-governance", title: "Enterprise Digital Platform & Website Governance" },
@@ -534,7 +570,7 @@ export const cases: Case[] = [
           { label: "Brand visibility", to: "+65%" },
           { label: "Social engagement", to: "+75%" },
           { label: "Online sentiment", to: "+40%" },
-          { label: "ORM response time", from: "24+ hrs", to: "4–6 hrs" },
+          { label: "ORM response time", from: "24+ hrs", to: "4-6 hrs" },
         ] },
         { t: "statement", text: "Brand, reputation and communication ", em: "as operating disciplines." },
       ]},
