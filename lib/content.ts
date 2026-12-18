@@ -78,7 +78,7 @@ export const hero = {
   headline: ["I bring structure to", "complex business", "and digital problems."],
   sub: "Strategies, systems and improvement roadmaps across digital platforms, SEO and growth, process and governance, AI-enabled tools, and brand and communications.",
   photo: { src: "/assets/global/sumanth-portrait-2026.jpg", alt: "Sumanth Manjunath" },
-  current: "Currently at Jindal Aluminium, where my remit grew from brand and communications into digital platforms, operations and governance across the group's four entities.",
+  current: "Currently at Jindal Naturecure Institute, after four years at Jindal Aluminium, where my remit grew from brand and communications into digital platforms, operations and governance across the group's four entities.",
   proof: [
     { value: "+65%", label: "Organic traffic, YoY", ctx: "JNI · SEO & growth", href: "/work/digital-strategy-seo-growth" },
     { value: "+419%", label: "Checkouts, 21 → 109", ctx: "Jindal Herbals · Google Ads", href: "/work/digital-commerce-performance" },
@@ -217,12 +217,13 @@ export const experience = {
   arc: [
     { yr: "2017", org: "Zerozilla Technologies", role: "Digital Marketing Executive · Oct 2017 – Oct 2020", p: "Performance marketing, SEO, paid search and content across multiple client accounts. This is where I learned to measure things.", scope: ["Performance marketing", "SEO / SEM", "Content"] },
     { yr: "2020", org: "Jindal Naturecure Institute", role: "Digital Marketing & Corporate Communication · Oct 2020 – Jun 2022", p: "Integrated content, digital marketing, analytics and communication across health and wellness initiatives, including website and SEO work.", scope: ["Website & SEO", "Analytics", "Digital marketing", "Communications"] },
-    { yr: "2022", org: "Jindal Aluminium Limited", role: "Assistant Manager – Brand Marketing & Corporate Communications · Jun 2022 – Present", p: "The remit widened from brand and communications into digital platforms, SEO, analytics, marketing operations, audit coordination, process improvement and technology-business initiatives across the group's entities.", scope: ["Digital platforms", "Governance", "Operations", "Process improvement", "AI-assisted systems", "Brand & reputation"] },
+    { yr: "2022", org: "Jindal Aluminium Limited", role: "Assistant Manager – Brand Marketing & Corporate Communications · Jun 2022 – Sep 2026", p: "The remit widened from brand and communications into digital platforms, SEO, analytics, marketing operations, audit coordination, process improvement and technology-business initiatives across the group's entities.", scope: ["Digital platforms", "Governance", "Operations", "Process improvement", "AI-assisted systems", "Brand & reputation"] },
+    { yr: "2026", org: "Jindal Naturecure Institute", role: "Assistant Manager – Brand Marketing & Corporate Communications · Sep 2026 – Present", p: "Transferred within the Jindal group. I handle brand marketing and corporate communications for the institute and other group entities.", scope: ["Brand marketing", "Corporate communications"] },
   ],
   note: "The role expanded with the problem.",
   about: {
     text: [
-      "I started in performance marketing in 2017, spent almost two years on digital and communications for a wellness institute, and joined Jindal Aluminium in 2022.",
+      "I started in performance marketing in 2017, spent almost two years on digital and communications for a wellness institute, and joined Jindal Aluminium in 2022. In September 2026 I moved back to the institute within the same group.",
       "The questions people bring me have changed since then. They used to be about campaigns. Now they are more often about why a process keeps breaking, where the right data lives, or how a new tool will get used once it launches. Those are the problems I like most, and this site is mostly about them.",
     ],
   },
