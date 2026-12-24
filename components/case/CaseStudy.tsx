@@ -17,7 +17,7 @@ export default function CaseStudy({ data }: { data: Case }) {
   return (
     <article>
       <header className="mx-auto max-w-wrap px-4 pt-10 md:px-6 md:pt-16">
-        <Rise as="h1" inView={false} start={go} text={data.title} className="display max-w-[17ch] text-[clamp(2.3rem,6vw,5.4rem)]" />
+        <Rise as="h1" inView={false} start={go} text={data.title} className="display max-w-[17ch] text-[clamp(2.3rem,6vw,5.4rem)] max-[359px]:text-[2rem]" />
         <motion.p className="mt-7 max-w-[46ch] text-xl leading-snug text-mute md:text-2xl"
           initial={{ opacity: 0, y: 14 }} animate={go ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, delay: 0.5 }}>
           {data.summary}
@@ -85,7 +85,7 @@ export default function CaseStudy({ data }: { data: Case }) {
         <Reveal className="mx-auto flex max-w-wrap items-end justify-between gap-6 px-4 py-16 md:px-6 md:py-24">
           <span>
             <span className="block text-lg font-medium opacity-80">Next case</span>
-            <span className="display mt-3 block max-w-[20ch] text-[clamp(1.9rem,4.6vw,4rem)] transition-[font-stretch] duration-700 ease-out [font-stretch:100%] group-hover:[font-stretch:120%]">
+            <span className="display mt-3 block max-w-[20ch] text-[clamp(1.9rem,4.6vw,4rem)] max-[359px]:text-[1.5rem] transition-[font-stretch] duration-700 ease-out [font-stretch:100%] group-hover:[font-stretch:120%]">
               {data.next.title}
             </span>
           </span>

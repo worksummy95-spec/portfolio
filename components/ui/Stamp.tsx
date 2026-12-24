@@ -24,7 +24,7 @@ export function Stamp({ label, tone }: { label: string; tone?: "field" }) {
     ? f.cls.replace(/bg-accent/g, "bg-onfield").replace(/text-onaccent/g, "text-field").replace(/border-accent/g, "border-onfield").replace(/text-accent/g, "text-onfield")
     : f.cls;
   return (
-    <span className={"inline-flex h-7 items-center gap-1.5 whitespace-nowrap border-[1.5px] px-2 text-[0.72rem] font-semibold uppercase tracking-[0.05em] [font-stretch:82%] " + cls}>
+    <span className={"inline-flex h-7 items-center gap-1.5 whitespace-nowrap max-[359px]:h-auto max-[359px]:min-h-7 max-[359px]:whitespace-normal border-[1.5px] px-2 text-[0.72rem] font-semibold uppercase tracking-[0.05em] [font-stretch:82%] " + cls}>
       <f.Icon size={14} weight="bold" aria-hidden />
       {label}
     </span>

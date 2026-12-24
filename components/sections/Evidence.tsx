@@ -78,7 +78,7 @@ function Funnel() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Legend />
           {/* The readout: what the hovered row says, in full. */}
-          <p className="mono flex h-7 min-w-[17rem] items-center border border-rule bg-paper px-2.5 text-ink" aria-live="polite">
+          <p className="mono flex h-7 min-w-0 max-w-full sm:min-w-[17rem] items-center border border-rule bg-paper px-2.5 text-ink" aria-live="polite">
             {row ? `${row.label}: ${fmt(row.from)} -> ${fmt(row.to)}  (${row.delta})` : <><span className="[@media(hover:none)]:hidden">Hover a row to read it</span><span className="hidden [@media(hover:none)]:inline">Tap a row to read it</span></>}
           </p>
         </div>
@@ -187,7 +187,7 @@ export default function Evidence() {
         <Rise text="Measured, not claimed." className="display text-[clamp(2.3rem,6.4vw,5.6rem)]" />
         <Reveal><p className="max-w-[40ch] text-lg text-mute lg:pb-2">The numbers the cases report, given a shape. Nothing here is new, and nothing is credited to a single cause.</p></Reveal>
       </div>
-      <div className="mt-14 grid gap-4 lg:mt-20 lg:grid-cols-12">
+      <div className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-4 lg:mt-20 lg:grid-cols-12">
         <Funnel />
         <Traffic />
         <Response />
