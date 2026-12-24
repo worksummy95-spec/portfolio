@@ -42,7 +42,9 @@ export default function Hero() {
   const place = useCallback((loose: boolean, instant = false) => {
     const ease = createSpring({ stiffness: 115, damping: 13, mass: 0.9 });
     frags().forEach((el, i) => {
-      const [vx, y, r] = loose ? LOOSE[i] : [0, 0, 0];
+      const [vx, dy, r] = loose ? LOOSE[i] : [0, 0, 0];
+      /* On narrow screens the rows sit right under the caption, so keep fragments from flying up into it. */
+      const y = dy < 0 && window.innerWidth < 1024 ? dy * 0.2 : dy;
       const x = (vx * window.innerWidth) / 100;
       const d = drags.current[i];
       if (instant) {

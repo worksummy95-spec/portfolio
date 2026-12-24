@@ -249,7 +249,7 @@ export const pov = {
 export const register = [
   { found: "Reputation issues waiting 24 hours or more", built: "Daily reputation monitoring and response", evidence: "Down to 4 to 6 hours", status: "Coordinated · Measured", href: "/work/brand-communications-reputation" },
   { found: "Search traffic with no growth plan", built: "GA4 diagnosis and a 25-task SEO roadmap", evidence: "+65% organic traffic, YoY", status: "Measured · Roadmap", href: "/work/digital-strategy-seo-growth" },
-  { found: "Ad clicks counted, checkouts invisible", built: "UTM tracking and campaign structure", evidence: "109 checkouts tracked in six days", status: "Coordinated · Measured", href: "/work/digital-commerce-performance" },
+  { found: "Audit requests living in email and memory", built: "Audit OS with 9 control trackers", evidence: "Deloitte audit at final stage", status: "Built · Validated", href: "/work/business-process-improvement-governance" },
   { found: "Website facts in 241 places, no named owner", built: "Key Data Register of 40 critical data points", evidence: "32 corrections structured", status: "Built · Validated", href: "/work/enterprise-digital-platform-governance" },
 ];
 
@@ -269,7 +269,7 @@ export const evidence = {
   funnel: {
     title: "Ecommerce funnel, six days before and after",
     org: "Jindal Herbals, Google Ads", href: "/work/digital-commerce-performance", status: "Coordinated · Measured",
-    note: "Each row is scaled to its own larger value. Six days show direction, not a trend. Before: 670 page views against 2,101 ad clicks, so on-site activity was probably under-recorded and part of the rise may be better tracking.",
+    note: "Each row is scaled to its own larger value. Six days, shown as reported in the campaign. Before: 670 page views against 2,101 ad clicks, so part of the rise may be better tracking.",
     rows: [
       { label: "Clicks", from: 2101, to: 4624, delta: "+120%" },
       { label: "Page views", from: 670, to: 3823, delta: "+470%" },
@@ -447,6 +447,7 @@ export const cases: Case[] = [
       "Checkouts: 21 → 109 (+419%)",
       "Page views: 670 → 3,823 (+470%)",
       "CTR: 3.26% → 4.33% (+32%)",
+      "Shopify conversion rate: 9.5% → 10.7% (January to November, 2025 and 2026)",
     ],
     cover: { src: `${V}/03-cover.svg`, alt: "Diagram: four-stage ecommerce funnel, before and after optimisation", ratio: "16/10" },
     next: { slug: "enterprise-digital-platform-governance", title: "Enterprise Digital Platform & Website Governance" },
@@ -470,13 +471,22 @@ export const cases: Case[] = [
           { label: "CTR", from: "3.26%", to: "4.33%", delta: "+32%" },
         ] },
       ]},
+      { id: "store", label: "Store today", blocks: [
+        { t: "heading", text: "The same number of online orders, from fewer visits." },
+        { t: "para", text: "The store has run on Shopify since September 2024. Comparing January to November 2025 with the same months of 2026, online orders held level while sessions fell 11%." },
+        { t: "metrics", items: [
+          { label: "Conversion rate", from: "9.5%", to: "10.7%", delta: "+13%" },
+          { label: "Sessions", to: "-11%" },
+          { label: "Online orders", to: "Level" },
+        ], note: "Source: Shopify analytics, online store channel. No single change is credited." },
+      ]},
       { id: "outcome", label: "Outcome", blocks: [
         { t: "statement", text: "From campaign activity ", em: "to a visible performance funnel." },
         { t: "para", text: "The work created a more structured path from traffic acquisition to ecommerce actions, with clearer evidence for the next decision." },
       ]},
     ],
     notes: [
-      "Figures come from a six-day before / after comparison, so they show direction over a short window. They are not a long-term trend.",
+      "The campaign figures are a six-day before / after comparison, so they show direction over a short window. They do not appear in the current Shopify store's records, which start in September 2024, so they are shown as reported at the time.",
       "Before the work, only 670 page views were recorded against 2,101 ad clicks, so on-site activity was probably under-recorded. Part of the rise in page views, add-to-carts and checkouts may be better tracking. Clicks and CTR are reported by Google Ads and do not depend on site tracking.",
       "No single change is credited with the full movement.",
     ],

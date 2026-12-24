@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { animate, scrambleText } from "animejs";
-import { ArrowLeft, ArrowRight, MagnifyingGlass, Moon, Sun } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, FileText, MagnifyingGlass, Moon, Sun } from "@phosphor-icons/react";
 import Command from "@/components/chrome/Command";
 import { cases, meta, sheets } from "@/lib/content";
 import { useActiveSection } from "@/hooks/useActiveSection";
@@ -52,7 +52,7 @@ export default function Chrome() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-bars flex h-[var(--bar)] items-stretch border-b border-rule bg-paper/90 backdrop-blur-md">
-        <Link href="/" className="flex items-center px-4 text-[0.95rem] font-semibold tracking-[-0.01em] [font-stretch:106%] md:px-6" aria-label="Sumanth Manjunath, home">
+        <Link href="/" className="flex items-center px-4 max-[359px]:px-2.5 max-[359px]:text-[0.85rem] text-[0.95rem] font-semibold tracking-[-0.01em] [font-stretch:106%] md:px-6" aria-label="Sumanth Manjunath, home">
           Sumanth Manjunath
         </Link>
         <button type="button" onClick={() => setCmd(true)} aria-label="Search the portfolio (Control or Command K)"
@@ -68,15 +68,20 @@ export default function Chrome() {
             <MagnifyingGlass size={17} weight="bold" />
           </button>
           <button type="button" onClick={toggle} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-            className="grid w-11 place-items-center border-l border-rule text-mute transition-colors hover:bg-band hover:text-ink">
+            className="hidden w-11 place-items-center border-l border-rule text-mute transition-colors hover:bg-band hover:text-ink sm:grid">
             {theme === "dark" ? <Sun size={17} weight="bold" /> : <Moon size={17} weight="bold" />}
           </button>
+          {/* Phones have room for one of the two: the résumé wins, the theme switch stays in the search menu. */}
+          <a href={meta.resume} target="_blank" rel="noreferrer" aria-label="Open résumé (PDF)"
+            className="grid w-11 place-items-center border-l border-rule text-mute transition-colors hover:bg-band hover:text-ink sm:hidden">
+            <FileText size={17} weight="bold" aria-hidden />
+          </a>
           <a href={meta.resume} target="_blank" rel="noreferrer"
             className="hidden items-center border-l border-rule px-4 text-sm font-medium text-mute transition-colors hover:bg-band hover:text-ink sm:flex">
             Résumé
           </a>
           <a href={"mailto:" + meta.email}
-            className="flex items-center bg-accent px-4 text-sm font-semibold text-onaccent transition-colors hover:bg-ink hover:text-paper md:px-5">
+            className="flex items-center whitespace-nowrap bg-accent px-4 text-sm max-[359px]:px-2.5 font-semibold text-onaccent transition-colors hover:bg-ink hover:text-paper md:px-5">
             Email me
           </a>
         </div>

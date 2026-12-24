@@ -79,7 +79,7 @@ function Funnel() {
           <Legend />
           {/* The readout: what the hovered row says, in full. */}
           <p className="mono flex h-7 min-w-[17rem] items-center border border-rule bg-paper px-2.5 text-ink" aria-live="polite">
-            {row ? `${row.label}: ${fmt(row.from)} -> ${fmt(row.to)}  (${row.delta})` : "Hover a row to read it"}
+            {row ? `${row.label}: ${fmt(row.from)} -> ${fmt(row.to)}  (${row.delta})` : <><span className="[@media(hover:none)]:hidden">Hover a row to read it</span><span className="hidden [@media(hover:none)]:inline">Tap a row to read it</span></>}
           </p>
         </div>
         <ol onMouseLeave={() => setAt(null)} className="flex flex-col">
