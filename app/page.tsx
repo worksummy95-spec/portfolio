@@ -26,7 +26,7 @@ const structuredData = {
       image: `${site.url}/assets/global/sumanth.jpg`,
       address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
       sameAs: [meta.linkedin],
-      knowsAbout: ["Digital strategy", "Digital transformation", "Website governance", "SEO", "Business process improvement", "Marketing operations", "Governance", "AI-assisted business systems", "Brand strategy", "Corporate communications"],
+      knowsAbout: ["Brand strategy", "Corporate communications", "Reputation management", "Digital strategy", "Website governance", "SEO", "Business process improvement", "Marketing operations", "Governance", "AI-assisted business systems"],
     },
     {
       "@type": "WebSite",

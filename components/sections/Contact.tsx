@@ -29,7 +29,7 @@ export default function Contact() {
       <Reveal>
         <Rise text="Have a problem nobody has structured yet?" className="display max-w-[18ch] text-[clamp(2.3rem,6.4vw,5.6rem)]" />
         <p className="prose-measure mt-6 text-lg text-mute md:text-xl">
-          I am open to digital strategy and transformation roles, and to the occasional project. The full walkthrough of any case, with the working files, is available in an interview.
+          I am open to brand marketing and corporate communications roles, and to the occasional project. The full walkthrough of any case, with the working files, is available in an interview.
         </p>
       </Reveal>
 

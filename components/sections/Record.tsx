@@ -20,7 +20,7 @@ export default function Record() {
 
         <ol className="border-t-2 border-ink lg:col-span-8">
           {experience.arc.map((e, i) => (
-            <Reveal key={e.org} as="li" i={i} className="grid gap-x-8 gap-y-3 border-b border-rule py-9 md:grid-cols-[8.5rem_minmax(0,1fr)]">
+            <Reveal key={e.yr} as="li" i={i} className="grid gap-x-8 gap-y-3 border-b border-rule py-9 md:grid-cols-[8.5rem_minmax(0,1fr)]">
               <p className="display num text-[clamp(2.4rem,4vw,3.5rem)] text-accent">{e.yr}</p>
               <div>
                 <h3 className="title text-[clamp(1.5rem,2.3vw,2rem)]">{e.org}</h3>

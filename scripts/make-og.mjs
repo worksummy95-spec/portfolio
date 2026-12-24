@@ -46,8 +46,8 @@ p{margin-top:30px;font-size:27px;line-height:1.3;color:#424a62;max-width:880px}
 const jobs = [{
   file: "public/og/og-home.png", size: [1200, 630],
   html: page({ cell: "Summary", fx: "=STRUCTURE(complex_problems)", tab: "Summary",
-    title: "I bring <i>structure</i> to complex business and digital problems.",
-    sub: "Digital strategy and transformation. Platforms, growth, operations, governance and AI-enabled tools." }),
+    title: "I bring <i>structure</i> to brand, reputation and digital platforms.",
+    sub: "Brand marketing and corporate communications, backed by SEO, digital platforms and governance." }),
 }, ...cases.map((c) => ({
   file: `public/og/og-${c.slug}.png`, size: [1200, 630],
   html: page({ cell: `Case ${c.index}`, fx: `=CASE("${c.index}")`, tab: c.mode, title: esc(c.title), sub: c.summary }),

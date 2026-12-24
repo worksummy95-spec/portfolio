@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: { default: site.title, template: "%s | Sumanth Manjunath" },
   description: site.description,
   applicationName: meta.name,
-  keywords: ["Digital Strategy", "Digital Transformation", "Digital Platforms", "Website Governance", "SEO", "Business Process Improvement", "Marketing Operations", "Governance", "AI-assisted systems", "Sumanth Manjunath", "Bengaluru"],
+  keywords: ["Brand Marketing", "Corporate Communications", "Brand Strategy", "Public Relations", "Online Reputation Management", "Digital Strategy", "Digital Platforms", "Website Governance", "SEO", "Business Process Improvement", "Marketing Operations", "Governance", "AI-assisted systems", "Sumanth Manjunath", "Bengaluru"],
   authors: [{ name: meta.name, url: site.url }],
   creator: meta.name,
   alternates: { canonical: "/" },

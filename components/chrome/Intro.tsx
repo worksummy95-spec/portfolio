@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
+import { meta } from "@/lib/content";
 
 const STRIPS = 6;
 
@@ -50,7 +51,7 @@ export default function Intro() {
           Sumanth Manjunath
         </motion.span>
         <span className="flex items-end justify-between">
-          <span className="text-lg font-medium opacity-80">Digital Strategy & Transformation</span>
+          <span className="text-lg font-medium opacity-80">{meta.role}</span>
           <motion.span className="display num text-[clamp(2.6rem,7vw,6rem)]">{label}</motion.span>
         </span>
       </motion.div>

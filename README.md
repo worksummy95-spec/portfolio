@@ -35,12 +35,12 @@ scripts/make-og.mjs       regenerates the Open Graph images and the Apple icon
 ## Routes
 | Route | Case |
 |---|---|
-| `/work/enterprise-digital-platform-governance` | 01 Enterprise Digital Platform & Website Governance |
+| `/work/brand-communications-reputation` | 01 Brand, Communications & Reputation |
 | `/work/digital-strategy-seo-growth` | 02 Digital Strategy, SEO & Growth |
 | `/work/digital-commerce-performance` | 03 Digital Commerce & Performance |
-| `/work/business-process-improvement-governance` | 04 Business Process Improvement & Governance |
-| `/work/digital-product-ai-adoption` | 05 Digital Product, AI & Adoption Systems |
-| `/work/brand-communications-reputation` | 06 Brand, Communications & Reputation |
+| `/work/enterprise-digital-platform-governance` | 04 Enterprise Digital Platform & Website Governance |
+| `/work/business-process-improvement-governance` | 05 Business Process Improvement & Governance |
+| `/work/digital-product-ai-adoption` | 06 Digital Product, AI & Adoption Systems |
 
 Permanent redirects: `/v2`, `/work/reframing-a-brand`, `/work/making-aluminium-matter`,
 `/work/public-narrative`, `/work/real-world`, `/work/digital-layer`,

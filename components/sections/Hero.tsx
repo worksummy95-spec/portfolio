@@ -97,7 +97,7 @@ export default function Hero() {
       <CellField />
       <div className="relative mx-auto grid w-full max-w-wrap gap-8 px-4 pt-10 md:px-6 md:pt-14 lg:grid-cols-12 lg:gap-6">
         <h1 className="display text-[clamp(2.5rem,5.75vw,5.25rem)] lg:col-span-9">
-          {["I bring structure to", "complex business and", "digital problems."].map((line, i) => (
+          {hero.headline.map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.06em]">
               <motion.span className="scatter block" initial={{ y: "108%" }} animate={go ? { y: 0 } : { y: "108%" }}
                 transition={{ duration: 1.1, delay: 0.3 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}>

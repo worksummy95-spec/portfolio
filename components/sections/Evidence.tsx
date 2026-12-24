@@ -69,6 +69,7 @@ const Legend = () => (
 
 function Funnel() {
   const f = evidence.funnel;
+  /* Bar length is value / larger value on one shared track. Keep labels outside the track or the ratio breaks. */
   const [at, setAt] = useState<number | null>(null);
   const row = at === null ? null : f.rows[at];
   return (
@@ -89,8 +90,8 @@ function Funnel() {
               <span className="font-semibold">{r.label}</span>
               <span className="col-span-2 flex flex-col gap-[2px] sm:order-none sm:col-span-1" aria-hidden>
                 {([[r.from, "mark-before"], [r.to, "mark-after"]] as const).map(([v, cls]) => (
-                  <span key={cls} className="flex items-center gap-2">
-                    <span className={"bar h-[18px] origin-left " + cls} style={{ width: `calc(${(v / r.to) * 100}% - 3.5rem)`, minWidth: 3 }} />
+                  <span key={cls} className="grid grid-cols-[minmax(0,1fr)_3rem] items-center gap-2">
+                    <span className={"bar h-[18px] origin-left " + cls} style={{ width: `${(v / r.to) * 100}%`, minWidth: 3 }} />
                     <span className="tip num text-sm tabular-nums">{fmt(v)}</span>
                   </span>
                 ))}
@@ -111,9 +112,9 @@ function Traffic() {
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-6">
         <div className="flex flex-col gap-[2px]" role="img" aria-label="Indexed organic traffic: previous year 100, this year 165">
           {([[t.from, "mark-before", "Previous year"], [t.to, "mark-after", "This year"]] as const).map(([v, cls, label]) => (
-            <span key={label} className="flex items-center gap-2">
-              <span className={"bar h-6 origin-left " + cls} style={{ width: `calc(${(v / t.to) * 100}% - 8rem)` }} />
-              <span className="tip text-sm"><span className="num font-semibold">{v}</span> <span className="text-mute">{label}</span></span>
+            <span key={label} className="block pb-1.5">
+              <span className="tip mb-1 block text-sm"><span className="num font-semibold">{v}</span> <span className="text-mute">{label}</span></span>
+              <span className={"bar block h-6 origin-left " + cls} style={{ width: `${(v / t.to) * 100}%` }} />
             </span>
           ))}
         </div>

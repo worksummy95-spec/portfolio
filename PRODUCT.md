@@ -8,17 +8,17 @@ web
 
 ## Users
 
-Primary: hiring leaders for digital strategy, transformation and consulting-style roles, deciding in a few minutes whether to interview Sumanth. Usually on a work laptop between meetings, sometimes on a phone from a LinkedIn link.
+Primary: hiring leaders for brand marketing and corporate communications manager roles, deciding in a few minutes whether to interview Sumanth. Usually on a work laptop between meetings, sometimes on a phone from a LinkedIn link.
 
 Secondary (confirmed, lower priority): founders and peers who might bring him a project.
 
 ## Product Purpose
 
-The personal portfolio of Sumanth Manjunath (sumanthm.co.in). It has to show that he brings structure to complex business and digital problems, with evidence a sceptical reader can check. Success is a reader who reaches a case study, believes the numbers, and opens the resume or sends an email.
+The personal portfolio of Sumanth Manjunath (sumanthm.co.in). It has to show that he brings structure to brand, reputation and digital platforms, with evidence a sceptical reader can check. Success is a reader who reaches a case study, believes the numbers, and opens the resume or sends an email.
 
 ## Positioning
 
-Digital Strategy & Transformation, with brand and communications as a supporting pillar. The differentiator a neighbouring portfolio could not copy: every claim carries an honest status label (Built, Validated, Specified, Framework, Roadmap, Coordinated, Measured), and metrics are stated without causal overclaiming.
+Brand Marketing & Corporate Communications (matching the résumé), with digital strategy, platforms and governance as the supporting pillar. The differentiator a neighbouring portfolio could not copy: every claim carries an honest status label (Built, Validated, Specified, Framework, Roadmap, Coordinated, Measured), and metrics are stated without causal overclaiming.
 
 ## Operating Context
 

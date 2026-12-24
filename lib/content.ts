@@ -2,8 +2,8 @@
  * Single source of truth for all portfolio copy, case data and asset paths.
  *
  * Second-generation content model (Blueprint V1.0, Phases 1 to 5):
- * positioning is Digital Strategy & Transformation; brand and communications
- * remain a supporting pillar.
+ * positioning is Brand Marketing & Corporate Communications, matching the resume;
+ * digital strategy, platforms and governance are the supporting pillar.
  *
  * Evidence discipline, applied throughout:
  *   framework ≠ implementation · evaluation ≠ selection · audit finding ≠ remediation
@@ -59,14 +59,14 @@ export const statusVocabulary = ["Built", "Validated", "Specified", "Framework",
 
 export const site = {
   url: "https://sumanthm.co.in",
-  title: "Sumanth Manjunath | Digital Strategy & Transformation",
+  title: "Sumanth Manjunath | Brand Marketing & Corporate Communications",
   description:
-    "Digital Strategy & Transformation professional with experience across digital platforms, marketing operations, business process improvement, governance and AI-enabled systems.",
+    "Brand marketing and corporate communications professional with experience across brand strategy, PR, reputation, SEO, digital platforms and marketing operations.",
 };
 
 export const meta = {
   name: "Sumanth Manjunath",
-  role: "Digital Strategy & Transformation",
+  role: "Brand Marketing & Corporate Communications",
   email: "work.summy95@gmail.com",
   linkedin: "https://www.linkedin.com/in/sumanth-manju/",
   resume: "/Sumanth-Manjunath-Resume.pdf",
@@ -74,15 +74,15 @@ export const meta = {
 };
 
 export const hero = {
-  eyebrow: "Platforms · SEO & Growth · Process & Governance · AI & Adoption · Brand",
-  headline: ["I bring structure to", "complex business", "and digital problems."],
-  sub: "Strategies, systems and improvement roadmaps across digital platforms, SEO and growth, process and governance, AI-enabled tools, and brand and communications.",
-  short: "Strategy, systems and governance across digital platforms, growth, operations and AI-enabled tools. Currently at Jindal Aluminium, Bengaluru.",
+  eyebrow: "Brand · Communications & PR · Reputation · SEO & Growth · Platforms & Governance",
+  headline: ["I bring structure to", "brand, reputation and", "digital platforms."],
+  sub: "Brand systems, corporate communications and reputation work, supported by SEO and growth, digital platforms, process and governance.",
+  short: "Brand strategy, corporate communications and reputation, backed by SEO, digital platforms and governance. Currently at Jindal Naturecure Institute, Bengaluru.",
   photo: { src: "/assets/global/sumanth-portrait-2026.jpg", alt: "Sumanth Manjunath" },
-  current: "Currently at Jindal Aluminium, where my remit grew from brand and communications into digital platforms, operations and governance across the group's four entities.",
+  current: "Currently at Jindal Naturecure Institute, after four years at Jindal Aluminium, where my remit grew from brand and communications into digital platforms, operations and governance across the group's four entities.",
   proof: [
     { value: "+65%", label: "Organic traffic, YoY", ctx: "JNI · SEO & growth", href: "/work/digital-strategy-seo-growth" },
-    { value: "+419%", label: "Checkouts, 21 → 109", ctx: "Jindal Herbals · Google Ads", href: "/work/digital-commerce-performance" },
+    { value: "+120%", label: "Google Ads clicks, 2,101 → 4,624", ctx: "Jindal Herbals · Google Ads", href: "/work/digital-commerce-performance" },
     { value: "4-6h", label: "ORM response time, down from 24h+", ctx: "JAL · Reputation", href: "/work/brand-communications-reputation" },
     { value: "9", label: "Control trackers in Audit OS", ctx: "Deloitte internal audit", href: "/work/business-process-improvement-governance" },
   ],
@@ -112,12 +112,12 @@ export const approach = {
 };
 
 export const work = [
-  { slug: "enterprise-digital-platform-governance", proof: "40 data points · 241 locations in one register", n: "01", mode: "Govern", title: "Enterprise Digital Platform & Website Governance", client: "JAL / JNI · Digital platforms", desc: "Turning website, content, SEO and information-management work into a governed digital operating layer.", img: "/assets/cases-v2/01-cover.svg" },
+  { slug: "brand-communications-reputation", featured: true, metric: { value: "4-6h", label: "ORM response time, down from 24h+" }, visual: { src: "/assets/case-01/brand-cover.jpg", pos: "50% 50%" }, proof: "ORM response 24h+ → 4-6h · +75% engagement", n: "01", mode: "Narrate", title: "Brand, Communications & Reputation", client: "JAL · Brand · PR · ORM", desc: "Building brand systems and public narratives that make complex organisations easier to understand and trust.", img: "/assets/cases-v2/06-cover.svg" },
   { slug: "digital-strategy-seo-growth", featured: true, metric: { value: "+65%", label: "Organic traffic, year on year" }, proof: "+65% organic traffic YoY · +40% conversion", n: "02", mode: "Diagnose", title: "Digital Strategy, SEO & Growth", client: "JNI · SEO · Analytics · Growth", desc: "Connecting search, analytics, content and market priorities into a measurable digital growth roadmap.", img: "/assets/cases-v2/02-cover.svg" },
-  { slug: "digital-commerce-performance", featured: true, metric: { value: "+419%", label: "Checkouts, 21 → 109" }, proof: "Checkouts 21 → 109 · add-to-carts 77 → 385", n: "03", mode: "Grow", title: "Digital Commerce & Performance", client: "Jindal Herbals · Ecommerce", desc: "Using structured campaign optimisation, tracking and performance evidence to improve the ecommerce funnel.", img: "/assets/cases-v2/03-cover.svg" },
-  { slug: "business-process-improvement-governance", featured: true, metric: { value: "9", label: "Control trackers behind a Deloitte audit" }, proof: "9-tracker Audit OS · Deloitte audit, final stage", n: "04", mode: "Systemise", title: "Business Process Improvement & Governance", client: "Audit · Operations · Control", desc: "Designing operating systems, trackers and control structures for complex business workflows.", img: "/assets/cases-v2/04-cover.svg" },
-  { slug: "digital-product-ai-adoption", proof: "68 UAT test cases · 67-question AI search bank", n: "05", mode: "Translate", title: "Digital Product, AI & Adoption Systems", client: "Policy · UAT · AI-assisted workflows", desc: "Translating business requirements into testable digital products, validation structures and adoption support.", img: "/assets/cases-v2/05-cover.svg" },
-  { slug: "brand-communications-reputation", featured: true, metric: { value: "4-6h", label: "ORM response time, down from 24h+" }, visual: { src: "/assets/case-01/brand-cover.jpg", pos: "50% 50%" }, proof: "ORM response 24h+ → 4-6h · +75% engagement", n: "06", mode: "Narrate", title: "Brand, Communications & Reputation", client: "JAL · Brand · PR · ORM", desc: "Building brand systems and public narratives that make complex organisations easier to understand and trust.", img: "/assets/cases-v2/06-cover.svg" },
+  { slug: "digital-commerce-performance", featured: true, metric: { value: "+120%", label: "Google Ads clicks, 2,101 → 4,624" }, proof: "Ad clicks 2,101 → 4,624 · CTR 3.26% → 4.33%", n: "03", mode: "Grow", title: "Digital Commerce & Performance", client: "Jindal Herbals · Ecommerce", desc: "Using structured campaign optimisation, tracking and performance evidence to improve the ecommerce funnel.", img: "/assets/cases-v2/03-cover.svg" },
+  { slug: "enterprise-digital-platform-governance", proof: "40 data points · 241 locations in one register", n: "04", mode: "Govern", title: "Enterprise Digital Platform & Website Governance", client: "JAL / JNI · Digital platforms", desc: "Turning website, content, SEO and information-management work into a governed digital operating layer.", img: "/assets/cases-v2/01-cover.svg" },
+  { slug: "business-process-improvement-governance", featured: true, metric: { value: "9", label: "Control trackers behind a Deloitte audit" }, proof: "9-tracker Audit OS · Deloitte audit, final stage", n: "05", mode: "Systemise", title: "Business Process Improvement & Governance", client: "Audit · Operations · Control", desc: "Designing operating systems, trackers and control structures for complex business workflows.", img: "/assets/cases-v2/04-cover.svg" },
+  { slug: "digital-product-ai-adoption", proof: "68 UAT test cases · 67-question AI search bank", n: "06", mode: "Translate", title: "Digital Product, AI & Adoption Systems", client: "Policy · UAT · AI-assisted workflows", desc: "Translating business requirements into testable digital products, validation structures and adoption support.", img: "/assets/cases-v2/05-cover.svg" },
 ];
 
 /* Operating systems. Tier 1 = documented systems with an architecture.
@@ -206,28 +206,29 @@ export const builds: Build[] = [
 
 /* Capabilities: six groups (Blueprint §8), carrying the prioritised capability list. */
 export const capabilities = [
-  { n: "01", h: "Strategy", items: ["Digital Strategy", "Digital Transformation", "Market & competitor research"] },
-  { n: "02", h: "Platforms", items: ["Digital Platforms", "Website Governance", "UX / information architecture"] },
-  { n: "03", h: "Transformation", items: ["Business Process Improvement", "Governance & controls", "Marketing Operations"] },
-  { n: "04", h: "Technology", items: ["Technology-Business Translation", "AI-Assisted Business Systems", "UAT & implementation coordination"] },
-  { n: "05", h: "Growth & Analytics", items: ["SEO & Organic Growth", "Digital Commerce", "Data & Analytics"] },
-  { n: "06", h: "Brand & Communication", items: ["Brand Strategy", "Corporate Communications", "Reputation / ORM"] },
+  { n: "01", h: "Brand & Communication", items: ["Brand Strategy", "Corporate Communications", "Reputation / ORM"] },
+  { n: "02", h: "Strategy", items: ["Digital Strategy", "Digital Transformation", "Market & competitor research"] },
+  { n: "03", h: "Platforms", items: ["Digital Platforms", "Website Governance", "UX / information architecture"] },
+  { n: "04", h: "Transformation", items: ["Business Process Improvement", "Governance & controls", "Marketing Operations"] },
+  { n: "05", h: "Technology", items: ["Technology-Business Translation", "AI-Assisted Business Systems", "UAT & implementation coordination"] },
+  { n: "06", h: "Growth & Analytics", items: ["SEO & Organic Growth", "Digital Commerce", "Data & Analytics"] },
 ];
 
 export const experience = {
   arc: [
     { yr: "2017", org: "Zerozilla Technologies", role: "Digital Marketing Executive", dates: "Oct 2017 to Oct 2020", p: "Performance marketing, SEO, paid search and content across multiple client accounts. This is where I learned to measure things.", scope: ["Performance marketing", "SEO / SEM", "Content"] },
     { yr: "2020", org: "Jindal Naturecure Institute", role: "Digital Marketing & Corporate Communication", dates: "Oct 2020 to Jun 2022", p: "Integrated content, digital marketing, analytics and communication across health and wellness initiatives, including website and SEO work.", scope: ["Website & SEO", "Analytics", "Digital marketing", "Communications"] },
-    { yr: "2022", org: "Jindal Aluminium Limited", role: "Assistant Manager, Brand Marketing & Corporate Communications", dates: "Jun 2022 to present", p: "The remit widened from brand and communications into digital platforms, SEO, analytics, marketing operations, audit coordination, process improvement and technology-business initiatives across the group's entities.", scope: ["Digital platforms", "Governance", "Operations", "Process improvement", "AI-assisted systems", "Brand & reputation"] },
+    { yr: "2022", org: "Jindal Aluminium Limited", role: "Assistant Manager, Brand Marketing & Corporate Communications", dates: "Jun 2022 to Sep 2026", p: "The remit widened from brand and communications into digital platforms, SEO, analytics, marketing operations, audit coordination, process improvement and technology-business initiatives across the group's entities.", scope: ["Digital platforms", "Governance", "Operations", "Process improvement", "AI-assisted systems", "Brand & reputation"] },
+    { yr: "2026", org: "Jindal Naturecure Institute", role: "Assistant Manager, Brand Marketing & Corporate Communications", dates: "Sep 2026 to present", p: "Transferred within the Jindal group. I handle brand marketing and corporate communications for the institute and other group entities.", scope: ["Brand marketing", "Corporate communications"] },
   ],
   note: "The role expanded with the problem.",
   about: {
     text: [
-      "I started in performance marketing in 2017, spent almost two years on digital and communications for a wellness institute, and joined Jindal Aluminium in 2022.",
-      "The questions people bring me have changed since then. They used to be about campaigns. Now they are more often about why a process keeps breaking, where the right data lives, or how a new tool will get used once it launches. Those are the problems I like most, and this site is mostly about them.",
+      "I started in performance marketing in 2017, spent almost two years on digital and communications for a wellness institute, and joined Jindal Aluminium in 2022. In September 2026 I moved back to the institute within the same group.",
+      "The questions people bring me have changed since then. They used to be about campaigns. Now they are more often about why a process keeps breaking, where the right data lives, or how a new tool will get used once it launches. Those are the problems I like most, and this site shows them alongside the brand and communications work.",
     ],
   },
-  path: ["Communication", "Digital", "Platforms", "Operations", "Systems", "Transformation"],
+  path: ["Performance", "Digital", "Communications", "Brand", "Platforms", "Governance"],
 };
 
 export const pov = {
@@ -246,10 +247,10 @@ export const pov = {
 
 /* Hero register: the problem as found, the structure built, the evidence, the status. */
 export const register = [
-  { found: "Website facts in 241 places, no named owner", built: "Key Data Register of 40 critical data points", evidence: "32 corrections structured", status: "Built · Validated", href: "/work/enterprise-digital-platform-governance" },
-  { found: "Ad clicks counted, checkouts invisible", built: "UTM tracking and campaign structure", evidence: "Checkouts 21 → 109", status: "Coordinated · Measured", href: "/work/digital-commerce-performance" },
-  { found: "Audit requests living in email and memory", built: "Audit OS with 9 control trackers", evidence: "Deloitte audit at final stage", status: "Built · Validated", href: "/work/business-process-improvement-governance" },
+  { found: "Reputation issues waiting 24 hours or more", built: "Daily reputation monitoring and response", evidence: "Down to 4 to 6 hours", status: "Coordinated · Measured", href: "/work/brand-communications-reputation" },
   { found: "Search traffic with no growth plan", built: "GA4 diagnosis and a 25-task SEO roadmap", evidence: "+65% organic traffic, YoY", status: "Measured · Roadmap", href: "/work/digital-strategy-seo-growth" },
+  { found: "Ad clicks counted, checkouts invisible", built: "UTM tracking and campaign structure", evidence: "109 checkouts tracked in six days", status: "Coordinated · Measured", href: "/work/digital-commerce-performance" },
+  { found: "Website facts in 241 places, no named owner", built: "Key Data Register of 40 critical data points", evidence: "32 corrections structured", status: "Built · Validated", href: "/work/enterprise-digital-platform-governance" },
 ];
 
 /* What each status label means on this site. Wording to be confirmed by Sumanth. */
@@ -268,7 +269,7 @@ export const evidence = {
   funnel: {
     title: "Ecommerce funnel, six days before and after",
     org: "Jindal Herbals, Google Ads", href: "/work/digital-commerce-performance", status: "Coordinated · Measured",
-    note: "Each row is scaled to its own larger value. A six-day comparison shows direction, not a long-term trend.",
+    note: "Each row is scaled to its own larger value. Six days show direction, not a trend. Before: 670 page views against 2,101 ad clicks, so on-site activity was probably under-recorded and part of the rise may be better tracking.",
     rows: [
       { label: "Clicks", from: 2101, to: 4624, delta: "+120%" },
       { label: "Page views", from: 670, to: 3823, delta: "+470%" },
@@ -316,228 +317,7 @@ const S = "/assets/social/media";
 
 export const cases: Case[] = [
   {
-    slug: "enterprise-digital-platform-governance", index: "01", mode: "Govern", client: "Jindal Aluminium · JNI · Digital Platforms",
-    title: "Enterprise Digital Platform & Website Governance",
-    summary: "Turning website, content, SEO and information-management work into a governed digital operating layer.",
-    context: "Corporate websites and digital touchpoints for Jindal Aluminium (JAL) and Jindal Naturecure Institute (JNI), where public information spans many pages, locations and business facts.",
-    role: "Audit · information governance · SEO / technical QA · content structure · cross-functional coordination",
-    status: "Built · Validated",
-    evidence: [
-      "32 website corrections structured through the JAL audit process",
-      "Key Data Register covering 40 critical data points across 241 locations",
-      "JNI plugin-to-custom-code remediation across 32 pages",
-      "Management-directed mechanism for ongoing website information management and maintenance",
-    ],
-    cover: { src: `${V}/01-cover.svg`, alt: "Diagram: stacked website pages feeding a validated data register", ratio: "16/10" },
-    next: { slug: "digital-strategy-seo-growth", title: "Digital Strategy, SEO & Growth" },
-    chapters: [
-      { id: "problem", label: "Problem", blocks: [
-        { t: "statement", text: "A website is not a brochure. ", em: "It is an operating layer." },
-        { t: "para", text: "Public information about the company was spread across pages, locations and systems, and it drifted out of date. People judge the company by what they find when they search, visit and try to act." },
-        { t: "sequence", items: [{ label: "Content" }, { label: "Search" }, { label: "Website" }, { label: "Reputation" }, { label: "Experience", on: true }] },
-      ]},
-      { id: "diagnosis", label: "Diagnosis", blocks: [
-        { t: "heading", text: "From page-by-page correction to information governance." },
-        { t: "para", text: "One wrong page was never the real issue. Facts lived in many places, had no named owner, and got fixed only when someone noticed. So the errors came back." },
-        { t: "decision", h: "Fix the source, not the page.", p: "Instead of correcting pages one at a time, I moved the effort upstream: a register of the facts that matter, a validation step and a named owner. Corrections now stick." },
-        { t: "stack", items: ["Content accuracy & currency", "UK English / brand consistency", "SEO & technical QA", "Information architecture", "Forms and user journeys", "Location and manufacturing data", "Ongoing ownership / maintenance"] },
-      ]},
-      { id: "system", label: "The system", blocks: [
-        { t: "heading", text: "Business → Source → Validate → Content → Website → User." },
-        { t: "sequence", items: [{ label: "Business" }, { label: "Source" }, { label: "Validate", on: true }, { label: "Content" }, { label: "Website" }, { label: "User" }] },
-        { t: "para", text: "Detailed website auditing was combined with structured information management, so important facts could be checked, updated and governed instead of repeatedly rediscovered." },
-        { t: "stack", items: ["Audit → 32 corrections structured", "Key Data Register → 40 critical data points", "241 locations covered in the register", "JNI → plugin-to-custom-code remediation across 32 pages", "Maintenance mechanism → management-directed"] },
-      ]},
-      { id: "practice", label: "Work in practice", blocks: [
-        { t: "heading", text: "Social creates discovery. Search captures intent. The website has to deliver." },
-        { t: "para", text: "Around the governance work sat the routine that keeps a platform healthy: keyword and SERP tracking, on-page and technical SEO, off-page listings, traffic analysis, monthly reporting, and daily reputation monitoring and response." },
-      ]},
-      { id: "outcome", label: "Evidence", blocks: [
-        { t: "statement", text: "From digital housekeeping ", em: "to a repeatable governance mechanism." },
-        { t: "para", text: "The strongest result was not a single page fix. It was a repeatable way to treat website information as governed business data." },
-      ]},
-    ],
-    notes: ["Audit findings are shown as structured corrections; the case does not claim every item has been remediated."],
-  },
-  {
-    slug: "digital-strategy-seo-growth", index: "02", mode: "Diagnose", client: "Jindal Naturecure · SEO · Analytics · Growth",
-    title: "Digital Strategy, SEO & Growth",
-    summary: "Connecting search, analytics, content and market priorities into a measurable digital growth roadmap.",
-    context: "Jindal Naturecure Institute's website and search presence. Most of a wellness institute's enquiries start with a search.",
-    role: "SEO strategy · GA4 analysis · GSC continuity · research · roadmap design",
-    status: "Measured · Roadmap",
-    evidence: [
-      "JNI organic traffic measured at +65% YoY",
-      "JNI conversion measured at +40%",
-      "25-task international SEO roadmap across USA, Canada, Australia, Vietnam and South Africa",
-    ],
-    cover: { src: `${V}/02-cover.svg`, alt: "Diagram: rising organic trend above a flat baseline, with five market nodes", ratio: "16/10" },
-    next: { slug: "digital-commerce-performance", title: "Digital Commerce & Performance" },
-    chapters: [
-      { id: "problem", label: "Problem", blocks: [
-        { t: "statement", text: "Activity is easy to count. ", em: "Growth needs a signal you can trust." },
-        { t: "para", text: "The growth problem was to connect search demand, website behaviour, content priorities and measurable business actions into one coherent operating roadmap." },
-      ]},
-      { id: "diagnosis", label: "Diagnosis", blocks: [
-        { t: "heading", text: "Use analytics to understand where attention becomes action." },
-        { t: "stack", items: ["GA4 channel and landing-page analysis", "Organic search baseline", "User behaviour and journey review", "Conversion event / attribution checks", "GSC property continuity and URL-level search data requirements"] },
-        { t: "para", text: "The analysis also turned up measurement gaps. Thank-you-page events and Key Event reporting didn't match, for one. The roadmap was built around what the data could actually prove." },
-        { t: "decision", h: "Plan only on what the data can prove.", p: "When the analytics showed gaps, I treated them as part of the diagnosis instead of working around them. International expansion stays labelled as a roadmap, because that is what it is." },
-      ]},
-      { id: "roadmap", label: "Roadmap", blocks: [
-        { t: "heading", text: "From performance diagnosis to an actionable search roadmap." },
-        { t: "sequence", items: [{ label: "Research" }, { label: "Prioritise" }, { label: "Optimise", on: true }, { label: "Measure" }, { label: "Expand" }] },
-        { t: "stack", items: ["Technical SEO", "Content and intent mapping", "International search opportunity: 5 markets, 25 tasks", "Reporting and KPI definition", "Vendor / implementation coordination"] },
-        { t: "status", items: [
-          { item: "Domestic SEO & analytics work", status: "Measured", note: "Performance evidence below" },
-          { item: "International SEO roadmap", status: "Roadmap", note: "5 markets · 25 tasks" },
-        ]},
-      ]},
-      { id: "outcome", label: "Measured outcome", blocks: [
-        { t: "metrics", items: [{ label: "Organic traffic", to: "+65%", delta: "YoY" }, { label: "Conversion", to: "+40%" }] },
-      ]},
-    ],
-    notes: ["Traffic and conversion figures are measured results. No single optimisation is credited with them."],
-  },
-  {
-    slug: "digital-commerce-performance", index: "03", mode: "Grow", client: "Jindal Herbals · Ecommerce · Performance Marketing",
-    title: "Digital Commerce & Performance",
-    summary: "Using structured campaign optimisation, tracking and performance evidence to improve the ecommerce funnel.",
-    context: "Jindal Herbals' direct-to-consumer store, where paid search was being judged on clicks, with little view of what happened on the site afterwards.",
-    role: "Digital strategy · campaign optimisation · UTM / tracking · creative coordination · performance analysis",
-    status: "Coordinated · Measured",
-    evidence: [
-      "Google Ads clicks: 2,101 → 4,624 (+120%)",
-      "Add-to-carts: 77 → 385 (+400%)",
-      "Checkouts: 21 → 109 (+419%)",
-      "Page views: 670 → 3,823 (+470%)",
-      "CTR: 3.26% → 4.33% (+32%)",
-    ],
-    cover: { src: `${V}/03-cover.svg`, alt: "Diagram: four-stage ecommerce funnel, before and after optimisation", ratio: "16/10" },
-    next: { slug: "business-process-improvement-governance", title: "Business Process Improvement & Governance" },
-    chapters: [
-      { id: "problem", label: "Problem", blocks: [
-        { t: "statement", text: "Performance marketing is useful only when the funnel is visible. ", em: "Track the movement." },
-        { t: "para", text: "Clicks were visible; what happened after them was not. The work combined channel strategy, campaign structure, tracking, creative inputs and conversion analysis so the path from click to checkout could be seen and improved." },
-      ]},
-      { id: "intervention", label: "Intervention", blocks: [
-        { t: "decision", h: "Make the funnel visible before optimising it.", p: "Tracking and campaign structure came first: UTMs, extensions, structured copy. After that, every change could be read against add-to-carts and checkouts." },
-        { t: "sequence", items: [{ label: "Track", on: true }, { label: "Structure" }, { label: "Test" }, { label: "Optimise" }, { label: "Measure" }] },
-        { t: "stack", items: ["URL tracking / UTM structure", "Sitelinks", "Call-outs", "Structured snippets", "Additional headlines and descriptions", "Keyword research", "Creative asset coordination"] },
-      ]},
-      { id: "evidence", label: "Measured evidence", blocks: [
-        { t: "heading", text: "A six-day before / after comparison showed movement across the funnel." },
-        { t: "metrics", items: [
-          { label: "Clicks", from: "2,101", to: "4,624", delta: "+120%" },
-          { label: "Page views", from: "670", to: "3,823", delta: "+470%" },
-          { label: "Add-to-carts", from: "77", to: "385", delta: "+400%" },
-          { label: "Checkouts", from: "21", to: "109", delta: "+419%" },
-          { label: "CTR", from: "3.26%", to: "4.33%", delta: "+32%" },
-        ] },
-      ]},
-      { id: "outcome", label: "Outcome", blocks: [
-        { t: "statement", text: "From campaign activity ", em: "to a visible performance funnel." },
-        { t: "para", text: "The work created a more structured path from traffic acquisition to ecommerce actions, with clearer evidence for the next decision." },
-      ]},
-    ],
-    notes: [
-      "Figures come from a six-day before / after comparison, so they show direction over a short window. They are not a long-term trend.",
-      "No single change is credited with the full movement.",
-    ],
-  },
-  {
-    slug: "business-process-improvement-governance", index: "04", mode: "Systemise", client: "Audit · Marketing Operations · Governance",
-    title: "Business Process Improvement & Governance",
-    summary: "Designing operating systems, trackers and control structures for complex business workflows.",
-    context: "An internal audit by Deloitte, plus recurring brand-operations work (campaigns, subscriptions, vendors, renewals) that had been running on spreadsheets, email and memory.",
-    role: "Process design · control architecture · evidence management · operating model design · cross-functional coordination",
-    status: "Final stage · formal closure pending",
-    evidence: [
-      "Audit Operating System structured around 9 core trackers / control views",
-      "IDR coordination, evidence management, submission control and walkthrough coordination for the Deloitte internal audit",
-      "BOCMS enterprise workbook specification structured as an 18-sheet operating model",
-      "Deloitte internal audit at final stage; formal closure pending",
-    ],
-    cover: { src: `${V}/04-cover.svg`, alt: "Diagram: nine tracker tiles connected to a central control node", ratio: "16/10" },
-    next: { slug: "digital-product-ai-adoption", title: "Digital Product, AI & Adoption Systems" },
-    chapters: [
-      { id: "problem", label: "Problem", blocks: [
-        { t: "statement", text: "Complex workflows create complexity faster than people can track it. ", em: "Structure becomes the control." },
-        { t: "para", text: "Audit requests, evidence, submissions, queries, actions and marketing operations needed traceability without depending on fragmented spreadsheets, emails and memory." },
-      ]},
-      { id: "audit-os", label: "Audit OS", blocks: [
-        { t: "heading", text: "Audit complexity turned into a traceable control centre." },
-        { t: "decision", h: "Treat the audit as a process, not an inbox.", p: "Every request, submission and query got a place and a status in one set of trackers, so anyone could see what was outstanding without asking. BOCMS and BOASMS apply the same pattern to campaigns and subscriptions." },
-
-        { t: "sequence", items: [{ label: "IDR" }, { label: "Evidence" }, { label: "Submission", on: true }, { label: "Walkthrough" }, { label: "Query" }, { label: "Closure" }] },
-        { t: "stack", items: ["IDR tracker", "Evidence register", "Submission tracker", "Query log", "Observation tracker", "Risk / action tracker", "Meetings and dashboard views", "Closure and decision tracking", "Evidence coverage / gaps"] },
-        { t: "para", text: "The operating structure was used to coordinate the Deloitte audit: information requests, evidence collection, submission control and walkthroughs. At the current reporting point the audit is in its final stage and formal closure remains pending." },
-      ]},
-      { id: "systems", label: "Operating systems", blocks: [
-        { t: "heading", text: "When the process repeats, build the operating model." },
-        { t: "sequence", items: [{ label: "Capture" }, { label: "Structure", on: true }, { label: "Control" }, { label: "Coordinate" }, { label: "Report" }] },
-        { t: "status", items: [
-          { item: "Audit OS · evidence / control centre", status: "Built · Validated" },
-          { item: "Deloitte internal audit", status: "Final stage", note: "Formal closure pending" },
-          { item: "BOCMS · campaign lifecycle / controls", status: "Specified", note: "Enterprise workbook specification" },
-          { item: "BOASMS · asset / subscription operations", status: "System initiative · Build" },
-        ]},
-      ]},
-      { id: "outcome", label: "Outcome", blocks: [
-        { t: "statement", text: "From scattered administration ", em: "to traceable operating structure." },
-        { t: "para", text: "The value is the structure itself: clearer ownership, traceability and repeatability around complex processes." },
-      ]},
-    ],
-    notes: ["The Deloitte internal audit is at its final stage and formal closure is pending. No audit outcome is claimed."],
-  },
-  {
-    slug: "digital-product-ai-adoption", index: "05", mode: "Translate", client: "Policy · UAT · AI-assisted Workflows · Adoption",
-    title: "Digital Product, AI & Adoption Systems",
-    summary: "Translating business requirements into testable digital products, validation structures and adoption support.",
-    context: "An internal Policy Access Portal developed with the Digital Solutions team, a website FAQ chatbot, and the adoption work that follows any internal tool launch.",
-    role: "Requirements translation · UAT · UX / IA review · AI-assisted information access · implementation coordination",
-    status: "Validated · Built",
-    evidence: [
-      "Policy Access Portal tested through 68 functional test cases",
-      "AI search bank structured with 67 questions",
-      "WCAG checklist and continuous audit log included in the validation layer",
-      "Policy portal live UAT conducted from 24 July 2026",
-    ],
-    cover: { src: `${V}/05-cover.svg`, alt: "Diagram: a 68-cell test matrix, a search query and a chatbot response", ratio: "16/10" },
-    next: { slug: "brand-communications-reputation", title: "Brand, Communications & Reputation" },
-    chapters: [
-      { id: "problem", label: "Problem", blocks: [
-        { t: "statement", text: "A digital product has to be usable, testable and actually used. ", em: "Launching it covers only the first." },
-        { t: "para", text: "The work focused on translating policy, helpdesk and information-access requirements into usable interfaces, test structures and adoption workflows." },
-      ]},
-      { id: "validation", label: "Validation", blocks: [
-        { t: "heading", text: "Policy Access Portal: UAT as a quality layer." },
-        { t: "stack", items: ["Brand Plan of Action", "Functional UAT matrix: 68 test cases", "AI search question bank: 67 questions", "WCAG checklist", "Continuous audit log", "UX heuristics"] },
-        { t: "para", text: "Functional tests ran alongside checks on search quality, accessibility and UX. Live UAT ran from 24 July 2026 across Brand, IT and Digital Solutions." },
-        { t: "decision", h: "Test more than the happy path.", p: "A pass/fail UAT would have missed the things users actually trip over, so search, accessibility and UX got their own checks. Adoption became a separate workstream, so a clean launch wouldn't be mistaken for people using it." },
-      ]},
-      { id: "build", label: "Build", blocks: [
-        { t: "heading", text: "AI-assisted workflows are practical when the surrounding structure is clear." },
-        { t: "stack", items: ["Working WordPress chatbot", "HTML / CSS / JavaScript UI", "FAQ JSON", "Search / indexing layer", "Storage / logging", "Loader and installation guide"] },
-      ]},
-      { id: "adoption", label: "Adoption", blocks: [
-        { t: "statement", text: "Deployment is not adoption. ", em: "They are tracked separately." },
-        { t: "para", text: "Awareness communication, user guidance and the audit-log feedback loop run as their own workstream." },
-        { t: "status", items: [
-          { item: "Policy Access Portal", status: "Validated", note: "UAT: 68 functional test cases" },
-          { item: "AI search question bank", status: "Validated", note: "67 questions" },
-          { item: "Website FAQ chatbot", status: "Built" },
-          { item: "Adoption", status: "Coordinated" },
-        ]},
-      ]},
-    ],
-    notes: [
-      "On the chatbot, my part was hands-on implementation and translating the business need. I am not claiming full software-engineering ownership.",
-      "No adoption or usage figures are claimed.",
-    ],
-  },
-  {
-    slug: "brand-communications-reputation", index: "06", mode: "Narrate", client: "JAL · Brand · Corporate Communications · ORM",
+    slug: "brand-communications-reputation", index: "01", mode: "Narrate", client: "JAL · Brand · Corporate Communications · ORM",
     title: "Brand, Communications & Reputation",
     summary: "Building brand systems and public narratives that make complex organisations easier to understand and trust.",
     context: "Jindal Aluminium, an industrial manufacturer with more than 50 years of history, whose brand, stories, media presence and reputation had to hold together across channels, teams and sites.",
@@ -550,7 +330,7 @@ export const cases: Case[] = [
       "ORM response time reduced from 24+ hours to 4 to 6 hours",
     ],
     cover: { src: `${V}/06-cover.svg`, alt: "Diagram: concentric rings radiating from one brand core to its publics", ratio: "16/10" },
-    next: { slug: "enterprise-digital-platform-governance", title: "Enterprise Digital Platform & Website Governance" },
+    next: { slug: "digital-strategy-seo-growth", title: "Digital Strategy, SEO & Growth" },
     chapters: [
       { id: "governance", label: "Brand governance", blocks: [
         { t: "statement", text: "How do you evolve an established industrial brand ", em: "without losing the equity built over decades?" },
@@ -613,6 +393,228 @@ export const cases: Case[] = [
       ]},
     ],
     notes: ["Brand, engagement, sentiment and ORM figures come from internal performance reporting and are not attributed to a single intervention."],
+  },
+  {
+    slug: "digital-strategy-seo-growth", index: "02", mode: "Diagnose", client: "Jindal Naturecure · SEO · Analytics · Growth",
+    title: "Digital Strategy, SEO & Growth",
+    summary: "Connecting search, analytics, content and market priorities into a measurable digital growth roadmap.",
+    context: "Jindal Naturecure Institute's website and search presence. Most of a wellness institute's enquiries start with a search.",
+    role: "SEO strategy · GA4 analysis · GSC continuity · research · roadmap design",
+    status: "Measured · Roadmap",
+    evidence: [
+      "JNI organic traffic measured at +65% YoY",
+      "JNI conversion measured at +40%",
+      "25-task international SEO roadmap across USA, Canada, Australia, Vietnam and South Africa",
+    ],
+    cover: { src: `${V}/02-cover.svg`, alt: "Diagram: rising organic trend above a flat baseline, with five market nodes", ratio: "16/10" },
+    next: { slug: "digital-commerce-performance", title: "Digital Commerce & Performance" },
+    chapters: [
+      { id: "problem", label: "Problem", blocks: [
+        { t: "statement", text: "Activity is easy to count. ", em: "Growth needs a signal you can trust." },
+        { t: "para", text: "The growth problem was to connect search demand, website behaviour, content priorities and measurable business actions into one coherent operating roadmap." },
+      ]},
+      { id: "diagnosis", label: "Diagnosis", blocks: [
+        { t: "heading", text: "Use analytics to understand where attention becomes action." },
+        { t: "stack", items: ["GA4 channel and landing-page analysis", "Organic search baseline", "User behaviour and journey review", "Conversion event / attribution checks", "GSC property continuity and URL-level search data requirements"] },
+        { t: "para", text: "The analysis also turned up measurement gaps. Thank-you-page events and Key Event reporting didn't match, for one. The roadmap was built around what the data could actually prove." },
+        { t: "decision", h: "Plan only on what the data can prove.", p: "When the analytics showed gaps, I treated them as part of the diagnosis instead of working around them. International expansion stays labelled as a roadmap, because that is what it is." },
+      ]},
+      { id: "roadmap", label: "Roadmap", blocks: [
+        { t: "heading", text: "From performance diagnosis to an actionable search roadmap." },
+        { t: "sequence", items: [{ label: "Research" }, { label: "Prioritise" }, { label: "Optimise", on: true }, { label: "Measure" }, { label: "Expand" }] },
+        { t: "stack", items: ["Technical SEO", "Content and intent mapping", "International search opportunity: 5 markets, 25 tasks", "Reporting and KPI definition", "Vendor / implementation coordination"] },
+        { t: "status", items: [
+          { item: "Domestic SEO & analytics work", status: "Measured", note: "Performance evidence below" },
+          { item: "International SEO roadmap", status: "Roadmap", note: "5 markets · 25 tasks" },
+        ]},
+      ]},
+      { id: "outcome", label: "Measured outcome", blocks: [
+        { t: "metrics", items: [{ label: "Organic traffic", to: "+65%", delta: "YoY" }, { label: "Conversion", to: "+40%" }] },
+      ]},
+    ],
+    notes: ["Traffic and conversion figures are measured results. No single optimisation is credited with them."],
+  },
+  {
+    slug: "digital-commerce-performance", index: "03", mode: "Grow", client: "Jindal Herbals · Ecommerce · Performance Marketing",
+    title: "Digital Commerce & Performance",
+    summary: "Using structured campaign optimisation, tracking and performance evidence to improve the ecommerce funnel.",
+    context: "Jindal Herbals' direct-to-consumer store, where paid search was being judged on clicks, with little view of what happened on the site afterwards.",
+    role: "Digital strategy · campaign optimisation · UTM / tracking · creative coordination · performance analysis",
+    status: "Coordinated · Measured",
+    evidence: [
+      "Google Ads clicks: 2,101 → 4,624 (+120%)",
+      "Add-to-carts: 77 → 385 (+400%)",
+      "Checkouts: 21 → 109 (+419%)",
+      "Page views: 670 → 3,823 (+470%)",
+      "CTR: 3.26% → 4.33% (+32%)",
+    ],
+    cover: { src: `${V}/03-cover.svg`, alt: "Diagram: four-stage ecommerce funnel, before and after optimisation", ratio: "16/10" },
+    next: { slug: "enterprise-digital-platform-governance", title: "Enterprise Digital Platform & Website Governance" },
+    chapters: [
+      { id: "problem", label: "Problem", blocks: [
+        { t: "statement", text: "Performance marketing is useful only when the funnel is visible. ", em: "Track the movement." },
+        { t: "para", text: "Clicks were visible; what happened after them was not. The work combined channel strategy, campaign structure, tracking, creative inputs and conversion analysis so the path from click to checkout could be seen and improved." },
+      ]},
+      { id: "intervention", label: "Intervention", blocks: [
+        { t: "decision", h: "Make the funnel visible before optimising it.", p: "Tracking and campaign structure came first: UTMs, extensions, structured copy. After that, every change could be read against add-to-carts and checkouts." },
+        { t: "sequence", items: [{ label: "Track", on: true }, { label: "Structure" }, { label: "Test" }, { label: "Optimise" }, { label: "Measure" }] },
+        { t: "stack", items: ["URL tracking / UTM structure", "Sitelinks", "Call-outs", "Structured snippets", "Additional headlines and descriptions", "Keyword research", "Creative asset coordination"] },
+      ]},
+      { id: "evidence", label: "Measured evidence", blocks: [
+        { t: "heading", text: "A six-day before / after comparison showed movement across the funnel." },
+        { t: "metrics", items: [
+          { label: "Clicks", from: "2,101", to: "4,624", delta: "+120%" },
+          { label: "Page views", from: "670", to: "3,823", delta: "+470%" },
+          { label: "Add-to-carts", from: "77", to: "385", delta: "+400%" },
+          { label: "Checkouts", from: "21", to: "109", delta: "+419%" },
+          { label: "CTR", from: "3.26%", to: "4.33%", delta: "+32%" },
+        ] },
+      ]},
+      { id: "outcome", label: "Outcome", blocks: [
+        { t: "statement", text: "From campaign activity ", em: "to a visible performance funnel." },
+        { t: "para", text: "The work created a more structured path from traffic acquisition to ecommerce actions, with clearer evidence for the next decision." },
+      ]},
+    ],
+    notes: [
+      "Figures come from a six-day before / after comparison, so they show direction over a short window. They are not a long-term trend.",
+      "Before the work, only 670 page views were recorded against 2,101 ad clicks, so on-site activity was probably under-recorded. Part of the rise in page views, add-to-carts and checkouts may be better tracking. Clicks and CTR are reported by Google Ads and do not depend on site tracking.",
+      "No single change is credited with the full movement.",
+    ],
+  },
+  {
+    slug: "enterprise-digital-platform-governance", index: "04", mode: "Govern", client: "Jindal Aluminium · JNI · Digital Platforms",
+    title: "Enterprise Digital Platform & Website Governance",
+    summary: "Turning website, content, SEO and information-management work into a governed digital operating layer.",
+    context: "Corporate websites and digital touchpoints for Jindal Aluminium (JAL) and Jindal Naturecure Institute (JNI), where public information spans many pages, locations and business facts.",
+    role: "Audit · information governance · SEO / technical QA · content structure · cross-functional coordination",
+    status: "Built · Validated",
+    evidence: [
+      "32 website corrections structured through the JAL audit process",
+      "Key Data Register covering 40 critical data points across 241 locations",
+      "JNI plugin-to-custom-code remediation across 32 pages",
+      "Management-directed mechanism for ongoing website information management and maintenance",
+    ],
+    cover: { src: `${V}/01-cover.svg`, alt: "Diagram: stacked website pages feeding a validated data register", ratio: "16/10" },
+    next: { slug: "business-process-improvement-governance", title: "Business Process Improvement & Governance" },
+    chapters: [
+      { id: "problem", label: "Problem", blocks: [
+        { t: "statement", text: "A website is not a brochure. ", em: "It is an operating layer." },
+        { t: "para", text: "Public information about the company was spread across pages, locations and systems, and it drifted out of date. People judge the company by what they find when they search, visit and try to act." },
+        { t: "sequence", items: [{ label: "Content" }, { label: "Search" }, { label: "Website" }, { label: "Reputation" }, { label: "Experience", on: true }] },
+      ]},
+      { id: "diagnosis", label: "Diagnosis", blocks: [
+        { t: "heading", text: "From page-by-page correction to information governance." },
+        { t: "para", text: "One wrong page was never the real issue. Facts lived in many places, had no named owner, and got fixed only when someone noticed. So the errors came back." },
+        { t: "decision", h: "Fix the source, not the page.", p: "Instead of correcting pages one at a time, I moved the effort upstream: a register of the facts that matter, a validation step and a named owner. Corrections now stick." },
+        { t: "stack", items: ["Content accuracy & currency", "UK English / brand consistency", "SEO & technical QA", "Information architecture", "Forms and user journeys", "Location and manufacturing data", "Ongoing ownership / maintenance"] },
+      ]},
+      { id: "system", label: "The system", blocks: [
+        { t: "heading", text: "Business → Source → Validate → Content → Website → User." },
+        { t: "sequence", items: [{ label: "Business" }, { label: "Source" }, { label: "Validate", on: true }, { label: "Content" }, { label: "Website" }, { label: "User" }] },
+        { t: "para", text: "Detailed website auditing was combined with structured information management, so important facts could be checked, updated and governed instead of repeatedly rediscovered." },
+        { t: "stack", items: ["Audit → 32 corrections structured", "Key Data Register → 40 critical data points", "241 locations covered in the register", "JNI → plugin-to-custom-code remediation across 32 pages", "Maintenance mechanism → management-directed"] },
+      ]},
+      { id: "practice", label: "Work in practice", blocks: [
+        { t: "heading", text: "Social creates discovery. Search captures intent. The website has to deliver." },
+        { t: "para", text: "Around the governance work sat the routine that keeps a platform healthy: keyword and SERP tracking, on-page and technical SEO, off-page listings, traffic analysis, monthly reporting, and daily reputation monitoring and response." },
+      ]},
+      { id: "outcome", label: "Evidence", blocks: [
+        { t: "statement", text: "From digital housekeeping ", em: "to a repeatable governance mechanism." },
+        { t: "para", text: "The strongest result was not a single page fix. It was a repeatable way to treat website information as governed business data." },
+      ]},
+    ],
+    notes: ["Audit findings are shown as structured corrections; the case does not claim every item has been remediated."],
+  },
+  {
+    slug: "business-process-improvement-governance", index: "05", mode: "Systemise", client: "Audit · Marketing Operations · Governance",
+    title: "Business Process Improvement & Governance",
+    summary: "Designing operating systems, trackers and control structures for complex business workflows.",
+    context: "An internal audit by Deloitte, plus recurring brand-operations work (campaigns, subscriptions, vendors, renewals) that had been running on spreadsheets, email and memory.",
+    role: "Process design · control architecture · evidence management · operating model design · cross-functional coordination",
+    status: "Final stage · formal closure pending",
+    evidence: [
+      "Audit Operating System structured around 9 core trackers / control views",
+      "IDR coordination, evidence management, submission control and walkthrough coordination for the Deloitte internal audit",
+      "BOCMS enterprise workbook specification structured as an 18-sheet operating model",
+      "Deloitte internal audit at final stage; formal closure pending",
+    ],
+    cover: { src: `${V}/04-cover.svg`, alt: "Diagram: nine tracker tiles connected to a central control node", ratio: "16/10" },
+    next: { slug: "digital-product-ai-adoption", title: "Digital Product, AI & Adoption Systems" },
+    chapters: [
+      { id: "problem", label: "Problem", blocks: [
+        { t: "statement", text: "Complex workflows create complexity faster than people can track it. ", em: "Structure becomes the control." },
+        { t: "para", text: "Audit requests, evidence, submissions, queries, actions and marketing operations needed traceability without depending on fragmented spreadsheets, emails and memory." },
+      ]},
+      { id: "audit-os", label: "Audit OS", blocks: [
+        { t: "heading", text: "Audit complexity turned into a traceable control centre." },
+        { t: "decision", h: "Treat the audit as a process, not an inbox.", p: "Every request, submission and query got a place and a status in one set of trackers, so anyone could see what was outstanding without asking. BOCMS and BOASMS apply the same pattern to campaigns and subscriptions." },
+
+        { t: "sequence", items: [{ label: "IDR" }, { label: "Evidence" }, { label: "Submission", on: true }, { label: "Walkthrough" }, { label: "Query" }, { label: "Closure" }] },
+        { t: "stack", items: ["IDR tracker", "Evidence register", "Submission tracker", "Query log", "Observation tracker", "Risk / action tracker", "Meetings and dashboard views", "Closure and decision tracking", "Evidence coverage / gaps"] },
+        { t: "para", text: "The operating structure was used to coordinate the Deloitte audit: information requests, evidence collection, submission control and walkthroughs. At the current reporting point the audit is in its final stage and formal closure remains pending." },
+      ]},
+      { id: "systems", label: "Operating systems", blocks: [
+        { t: "heading", text: "When the process repeats, build the operating model." },
+        { t: "sequence", items: [{ label: "Capture" }, { label: "Structure", on: true }, { label: "Control" }, { label: "Coordinate" }, { label: "Report" }] },
+        { t: "status", items: [
+          { item: "Audit OS · evidence / control centre", status: "Built · Validated" },
+          { item: "Deloitte internal audit", status: "Final stage", note: "Formal closure pending" },
+          { item: "BOCMS · campaign lifecycle / controls", status: "Specified", note: "Enterprise workbook specification" },
+          { item: "BOASMS · asset / subscription operations", status: "System initiative · Build" },
+        ]},
+      ]},
+      { id: "outcome", label: "Outcome", blocks: [
+        { t: "statement", text: "From scattered administration ", em: "to traceable operating structure." },
+        { t: "para", text: "The value is the structure itself: clearer ownership, traceability and repeatability around complex processes." },
+      ]},
+    ],
+    notes: ["The Deloitte internal audit is at its final stage and formal closure is pending. No audit outcome is claimed."],
+  },
+  {
+    slug: "digital-product-ai-adoption", index: "06", mode: "Translate", client: "Policy · UAT · AI-assisted Workflows · Adoption",
+    title: "Digital Product, AI & Adoption Systems",
+    summary: "Translating business requirements into testable digital products, validation structures and adoption support.",
+    context: "An internal Policy Access Portal developed with the Digital Solutions team, a website FAQ chatbot, and the adoption work that follows any internal tool launch.",
+    role: "Requirements translation · UAT · UX / IA review · AI-assisted information access · implementation coordination",
+    status: "Validated · Built",
+    evidence: [
+      "Policy Access Portal tested through 68 functional test cases",
+      "AI search bank structured with 67 questions",
+      "WCAG checklist and continuous audit log included in the validation layer",
+      "Policy portal live UAT conducted from 24 July 2026",
+    ],
+    cover: { src: `${V}/05-cover.svg`, alt: "Diagram: a 68-cell test matrix, a search query and a chatbot response", ratio: "16/10" },
+    next: { slug: "brand-communications-reputation", title: "Brand, Communications & Reputation" },
+    chapters: [
+      { id: "problem", label: "Problem", blocks: [
+        { t: "statement", text: "A digital product has to be usable, testable and actually used. ", em: "Launching it covers only the first." },
+        { t: "para", text: "The work focused on translating policy, helpdesk and information-access requirements into usable interfaces, test structures and adoption workflows." },
+      ]},
+      { id: "validation", label: "Validation", blocks: [
+        { t: "heading", text: "Policy Access Portal: UAT as a quality layer." },
+        { t: "stack", items: ["Brand Plan of Action", "Functional UAT matrix: 68 test cases", "AI search question bank: 67 questions", "WCAG checklist", "Continuous audit log", "UX heuristics"] },
+        { t: "para", text: "Functional tests ran alongside checks on search quality, accessibility and UX. Live UAT ran from 24 July 2026 across Brand, IT and Digital Solutions." },
+        { t: "decision", h: "Test more than the happy path.", p: "A pass/fail UAT would have missed the things users actually trip over, so search, accessibility and UX got their own checks. Adoption became a separate workstream, so a clean launch wouldn't be mistaken for people using it." },
+      ]},
+      { id: "build", label: "Build", blocks: [
+        { t: "heading", text: "AI-assisted workflows are practical when the surrounding structure is clear." },
+        { t: "stack", items: ["Working WordPress chatbot", "HTML / CSS / JavaScript UI", "FAQ JSON", "Search / indexing layer", "Storage / logging", "Loader and installation guide"] },
+      ]},
+      { id: "adoption", label: "Adoption", blocks: [
+        { t: "statement", text: "Deployment is not adoption. ", em: "They are tracked separately." },
+        { t: "para", text: "Awareness communication, user guidance and the audit-log feedback loop run as their own workstream." },
+        { t: "status", items: [
+          { item: "Policy Access Portal", status: "Validated", note: "UAT: 68 functional test cases" },
+          { item: "AI search question bank", status: "Validated", note: "67 questions" },
+          { item: "Website FAQ chatbot", status: "Built" },
+          { item: "Adoption", status: "Coordinated" },
+        ]},
+      ]},
+    ],
+    notes: [
+      "On the chatbot, my part was hands-on implementation and translating the business need. I am not claiming full software-engineering ownership.",
+      "No adoption or usage figures are claimed.",
+    ],
   },
 ];
 
