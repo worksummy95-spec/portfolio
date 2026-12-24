@@ -86,6 +86,7 @@ export default function Work() {
 
       <motion.div aria-hidden className="pointer-events-none fixed left-0 top-0 z-50 hidden origin-top-left lg:block"
         style={{ x: sx, y: sy, rotate }}
+        initial={{ scale: 0.3, opacity: 0 }}
         animate={{ scale: active !== null ? 1 : 0.3, opacity: active !== null ? 1 : 0 }}
         transition={{ type: "spring", stiffness: 300, damping: 26 }}>
         <Proof w={work[shown]} />
