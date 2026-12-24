@@ -103,13 +103,12 @@ export default function Hero() {
             <span key={line} className="block overflow-hidden pb-[0.06em]">
               <motion.span className="scatter block" initial={{ y: "108%" }} animate={go ? { y: 0 } : { y: "108%" }}
                 transition={{ duration: 1.1, delay: 0.3 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}>
-                {i === 0 ? (
+                {i === 1 ? (
                   <>
-                    I bring{" "}
+                    organisations{" "}
                     <span className={"text-accent transition-[font-stretch,font-weight] duration-[1400ms] ease-out " + (sorted ? "[font-stretch:125%] [font-weight:760]" : "[font-stretch:62%] [font-weight:300]")}>
-                      structure
-                    </span>{" "}
-                    to
+                      clear
+                    </span>,
                   </>
                 ) : line}
               </motion.span>

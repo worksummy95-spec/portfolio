@@ -79,20 +79,20 @@ function Funnel() {
           <Legend />
           {/* The readout: what the hovered row says, in full. */}
           <p className="mono flex h-7 min-w-0 max-w-full sm:min-w-[17rem] items-center border border-rule bg-paper px-2.5 text-ink" aria-live="polite">
-            {row ? `${row.label}: ${fmt(row.from)} -> ${fmt(row.to)}  (${row.delta})` : <><span className="[@media(hover:none)]:hidden">Hover a row to read it</span><span className="hidden [@media(hover:none)]:inline">Tap a row to read it</span></>}
+            {row ? `${fmt(row.from)}${row.unit} -> ${fmt(row.to)}${row.unit}  (${row.delta})` : <><span className="[@media(hover:none)]:hidden">Hover a row to read it</span><span className="hidden [@media(hover:none)]:inline">Tap a row to read it</span></>}
           </p>
         </div>
         <ol onMouseLeave={() => setAt(null)} className="flex flex-col">
           {f.rows.map((r, i) => (
             <li key={r.label} tabIndex={0} onMouseEnter={() => setAt(i)} onFocus={() => setAt(i)} onBlur={() => setAt(null)}
-              aria-label={`${r.label}: ${fmt(r.from)} before, ${fmt(r.to)} after, ${r.delta}`}
-              className={"grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 border-t border-rule px-2 py-4 outline-none transition-colors duration-300 sm:grid-cols-[7.5rem_minmax(0,1fr)_5rem] " + (at === i ? "bg-band" : "")}>
-              <span className="font-semibold">{r.label}</span>
+              aria-label={`${r.label}: ${fmt(r.from)}${r.unit} before, ${fmt(r.to)}${r.unit} after, ${r.delta}`}
+              className={"grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 border-t border-rule px-2 py-4 outline-none transition-colors duration-300 sm:grid-cols-[10rem_minmax(0,1fr)_5rem] " + (at === i ? "bg-band" : "")}>
+              <span><span className="block font-semibold leading-snug">{r.label}</span><span className="mt-0.5 block text-[0.82rem] leading-snug text-mute">{r.sub}</span></span>
               <span className="col-span-2 flex flex-col gap-[2px] sm:order-none sm:col-span-1" aria-hidden>
                 {([[r.from, "mark-before"], [r.to, "mark-after"]] as const).map(([v, cls]) => (
-                  <span key={cls} className="grid grid-cols-[minmax(0,1fr)_3rem] items-center gap-2">
+                  <span key={cls} className="grid grid-cols-[minmax(0,1fr)_3.25rem] items-center gap-2">
                     <span className={"bar h-[18px] origin-left " + cls} style={{ width: `${(v / r.to) * 100}%`, minWidth: 3 }} />
-                    <span className="tip num text-sm tabular-nums">{fmt(v)}</span>
+                    <span className="tip num text-sm tabular-nums">{fmt(v)}{r.unit}</span>
                   </span>
                 ))}
               </span>

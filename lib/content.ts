@@ -75,7 +75,7 @@ export const meta = {
 
 export const hero = {
   eyebrow: "Brand · Communications & PR · Reputation · SEO & Growth · Platforms & Governance",
-  headline: ["I bring structure to", "brand, reputation and", "digital platforms."],
+  headline: ["I make complex", "organisations clear,", "consistent and trusted."],
   sub: "Brand systems, corporate communications and reputation work, supported by SEO and growth, digital platforms, process and governance.",
   short: "Brand strategy, corporate communications and reputation, backed by SEO, digital platforms and governance. Currently at Jindal Naturecure Institute, Bengaluru.",
   photo: { src: "/assets/global/sumanth-portrait-2026.jpg", alt: "Sumanth Manjunath" },
@@ -267,14 +267,13 @@ export const statusGlossary = [
 /* Evidence charts. Every figure below is already stated in the case data; these only give it a shape. */
 export const evidence = {
   funnel: {
-    title: "Ecommerce funnel, six days before and after",
-    org: "Jindal Herbals, Google Ads", href: "/work/digital-commerce-performance", status: "Coordinated · Measured",
-    note: "Each row is scaled to its own larger value. Six days, shown as reported in the campaign. Before: 670 page views against 2,101 ad clicks, so part of the rise may be better tracking.",
+    title: "Paid search and store conversion, before and after",
+    org: "Jindal Herbals, Google Ads and Shopify", href: "/work/digital-commerce-performance", status: "Coordinated · Measured",
+    note: "Each row is scaled to its own larger value. No single change is credited.",
     rows: [
-      { label: "Clicks", from: 2101, to: 4624, delta: "+120%" },
-      { label: "Page views", from: 670, to: 3823, delta: "+470%" },
-      { label: "Add-to-carts", from: 77, to: 385, delta: "+400%" },
-      { label: "Checkouts", from: 21, to: 109, delta: "+419%" },
+      { label: "Ad clicks", sub: "Six days before and after", from: 2101, to: 4624, unit: "", delta: "+120%" },
+      { label: "Click-through rate", sub: "Six days before and after", from: 3.26, to: 4.33, unit: "%", delta: "+32%" },
+      { label: "Store conversion rate", sub: "January to November, 2025 and 2026", from: 9.5, to: 10.7, unit: "%", delta: "+13%" },
     ],
   },
   traffic: {
@@ -302,7 +301,7 @@ export const evidence = {
 
 /* Sheet tabs (homepage sections) and the formula each one shows in the top bar. */
 export const sheets = [
-  { id: "top", tab: "Summary", fx: "=STRUCTURE(complex_problems)" },
+  { id: "top", tab: "Summary", fx: "=CLARIFY(complex_organisation)" },
   { id: "how", tab: "Method", fx: "=DIAGNOSE() -> BUILD() -> IMPROVE()" },
   { id: "work", tab: "Work", fx: "=FILTER(cases, evidence = TRUE)" },
   { id: "evidence", tab: "Evidence", fx: "=CHART(measured_results)" },
@@ -447,7 +446,8 @@ export const cases: Case[] = [
       "Checkouts: 21 → 109 (+419%)",
       "Page views: 670 → 3,823 (+470%)",
       "CTR: 3.26% → 4.33% (+32%)",
-      "Shopify conversion rate: 9.5% → 10.7% (January to November, 2025 and 2026)",
+      "Store conversion rate: 9.5% → 10.7% (January to November, 2025 and 2026)",
+      "Amazon connected to the store: 855 orders, May to November 2026",
     ],
     cover: { src: `${V}/03-cover.svg`, alt: "Diagram: four-stage ecommerce funnel, before and after optimisation", ratio: "16/10" },
     next: { slug: "enterprise-digital-platform-governance", title: "Enterprise Digital Platform & Website Governance" },
@@ -473,12 +473,13 @@ export const cases: Case[] = [
       ]},
       { id: "store", label: "Store today", blocks: [
         { t: "heading", text: "The same number of online orders, from fewer visits." },
-        { t: "para", text: "The store has run on Shopify since September 2024. Comparing January to November 2025 with the same months of 2026, online orders held level while sessions fell 11%." },
+        { t: "para", text: "Comparing January to November 2025 with the same months of 2026, online orders held level while sessions fell 11%. More of the people who visited went on to buy." },
         { t: "metrics", items: [
           { label: "Conversion rate", from: "9.5%", to: "10.7%", delta: "+13%" },
           { label: "Sessions", to: "-11%" },
           { label: "Online orders", to: "Level" },
         ], note: "Source: Shopify analytics, online store channel. No single change is credited." },
+        { t: "decision", h: "Bring Amazon into the same store.", p: "I set up the marketplace connection so Amazon orders arrive in Shopify beside the website's own. Between May and November 2026, 855 Amazon orders came through it." },
       ]},
       { id: "outcome", label: "Outcome", blocks: [
         { t: "statement", text: "From campaign activity ", em: "to a visible performance funnel." },
@@ -486,7 +487,7 @@ export const cases: Case[] = [
       ]},
     ],
     notes: [
-      "The campaign figures are a six-day before / after comparison, so they show direction over a short window. They do not appear in the current Shopify store's records, which start in September 2024, so they are shown as reported at the time.",
+      "The campaign figures are a six-day before / after comparison, so they show direction over a short window. They are not a long-term trend.",
       "Before the work, only 670 page views were recorded against 2,101 ad clicks, so on-site activity was probably under-recorded. Part of the rise in page views, add-to-carts and checkouts may be better tracking. Clicks and CTR are reported by Google Ads and do not depend on site tracking.",
       "No single change is credited with the full movement.",
     ],

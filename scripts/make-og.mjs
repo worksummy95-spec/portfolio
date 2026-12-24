@@ -45,8 +45,8 @@ p{margin-top:30px;font-size:27px;line-height:1.3;color:#424a62;max-width:880px}
 
 const jobs = [{
   file: "public/og/og-home.png", size: [1200, 630],
-  html: page({ cell: "Summary", fx: "=STRUCTURE(complex_problems)", tab: "Summary",
-    title: "I bring <i>structure</i> to brand, reputation and digital platforms.",
+  html: page({ cell: "Summary", fx: "=CLARIFY(complex_organisation)", tab: "Summary",
+    title: "I make complex organisations <i>clear</i>, consistent and trusted.",
     sub: "Brand marketing and corporate communications, backed by SEO, digital platforms and governance." }),
 }, ...cases.map((c) => ({
   file: `public/og/og-${c.slug}.png`, size: [1200, 630],

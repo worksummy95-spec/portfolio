@@ -14,7 +14,7 @@ Secondary (confirmed, lower priority): founders and peers who might bring him a 
 
 ## Product Purpose
 
-The personal portfolio of Sumanth Manjunath (sumanthm.co.in). It has to show that he brings structure to brand, reputation and digital platforms, with evidence a sceptical reader can check. Success is a reader who reaches a case study, believes the numbers, and opens the resume or sends an email.
+The personal portfolio of Sumanth Manjunath (sumanthm.co.in). It has to show that he makes complex organisations clear, consistent and trusted, with evidence a sceptical reader can check. Success is a reader who reaches a case study, believes the numbers, and opens the resume or sends an email.
 
 ## Positioning
 
