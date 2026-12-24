@@ -82,7 +82,7 @@ export const hero = {
   current: "Currently at Jindal Naturecure Institute, after four years at Jindal Aluminium, where my remit grew from brand and communications into digital platforms, operations and governance across the group's four entities.",
   proof: [
     { value: "+65%", label: "Organic traffic, YoY", ctx: "JNI · SEO & growth", href: "/work/digital-strategy-seo-growth" },
-    { value: "+120%", label: "Google Ads clicks, 2,101 → 4,624", ctx: "Jindal Herbals · Google Ads", href: "/work/digital-commerce-performance" },
+    { value: "+419%", label: "Checkouts started, 21 → 109", ctx: "Jindal Herbals · Google Ads", href: "/work/digital-commerce-performance" },
     { value: "4-6h", label: "ORM response time, down from 24h+", ctx: "JAL · Reputation", href: "/work/brand-communications-reputation" },
     { value: "9", label: "Control trackers in Audit OS", ctx: "Deloitte internal audit", href: "/work/business-process-improvement-governance" },
   ],
@@ -114,7 +114,7 @@ export const approach = {
 export const work = [
   { slug: "brand-communications-reputation", featured: true, metric: { value: "4-6h", label: "ORM response time, down from 24h+" }, visual: { src: "/assets/case-01/brand-cover.jpg", pos: "50% 50%" }, proof: "ORM response 24h+ → 4-6h · +75% engagement", n: "01", mode: "Narrate", title: "Brand, Communications & Reputation", client: "JAL · Brand · PR · ORM", desc: "Building brand systems and public narratives that make complex organisations easier to understand and trust.", img: "/assets/cases-v2/06-cover.svg" },
   { slug: "digital-strategy-seo-growth", featured: true, metric: { value: "+65%", label: "Organic traffic, year on year" }, proof: "+65% organic traffic YoY · +40% conversion", n: "02", mode: "Diagnose", title: "Digital Strategy, SEO & Growth", client: "JNI · SEO · Analytics · Growth", desc: "Connecting search, analytics, content and market priorities into a measurable digital growth roadmap.", img: "/assets/cases-v2/02-cover.svg" },
-  { slug: "digital-commerce-performance", featured: true, metric: { value: "+120%", label: "Google Ads clicks, 2,101 → 4,624" }, proof: "Ad clicks 2,101 → 4,624 · CTR 3.26% → 4.33%", n: "03", mode: "Grow", title: "Digital Commerce & Performance", client: "Jindal Herbals · Ecommerce", desc: "Using structured campaign optimisation, tracking and performance evidence to improve the ecommerce funnel.", img: "/assets/cases-v2/03-cover.svg" },
+  { slug: "digital-commerce-performance", featured: true, metric: { value: "+419%", label: "Checkouts started, 21 → 109" }, proof: "Checkouts started 21 → 109 · Orders +19% after the Shopify move", n: "03", mode: "Grow", title: "Digital Commerce & Performance", client: "Jindal Herbals · Ecommerce", desc: "Making a mostly organic store easier to measure, then moving it to a better platform.", img: "/assets/cases-v2/03-cover.svg" },
   { slug: "enterprise-digital-platform-governance", proof: "40 data points · 241 locations in one register", n: "04", mode: "Govern", title: "Enterprise Digital Platform & Website Governance", client: "JAL / JNI · Digital platforms", desc: "Turning website, content, SEO and information-management work into a governed digital operating layer.", img: "/assets/cases-v2/01-cover.svg" },
   { slug: "business-process-improvement-governance", featured: true, metric: { value: "9", label: "Control trackers behind a Deloitte audit" }, proof: "9-tracker Audit OS · Deloitte audit, final stage", n: "05", mode: "Systemise", title: "Business Process Improvement & Governance", client: "Audit · Operations · Control", desc: "Designing operating systems, trackers and control structures for complex business workflows.", img: "/assets/cases-v2/04-cover.svg" },
   { slug: "digital-product-ai-adoption", proof: "68 UAT test cases · 67-question AI search bank", n: "06", mode: "Translate", title: "Digital Product, AI & Adoption Systems", client: "Policy · UAT · AI-assisted workflows", desc: "Translating business requirements into testable digital products, validation structures and adoption support.", img: "/assets/cases-v2/05-cover.svg" },
@@ -267,13 +267,14 @@ export const statusGlossary = [
 /* Evidence charts. Every figure below is already stated in the case data; these only give it a shape. */
 export const evidence = {
   funnel: {
-    title: "Paid search and store conversion, before and after",
+    title: "Campaign and store results, before and after",
     org: "Jindal Herbals, Google Ads and Shopify", href: "/work/digital-commerce-performance", status: "Coordinated · Measured",
-    note: "Each row is scaled to its own larger value. No single change is credited.",
+    note: "Each row is scaled to its own larger value. Ad rows are from the October 2023 campaign report. No single change is credited.",
     rows: [
       { label: "Ad clicks", sub: "Six days before and after", from: 2101, to: 4624, unit: "", delta: "+120%" },
-      { label: "Click-through rate", sub: "Six days before and after", from: 3.26, to: 4.33, unit: "%", delta: "+32%" },
-      { label: "Store conversion rate", sub: "January to November, 2025 and 2026", from: 9.5, to: 10.7, unit: "%", delta: "+13%" },
+      { label: "Add-to-carts", sub: "Six days before and after", from: 77, to: 385, unit: "", delta: "+400%" },
+      { label: "Checkouts started", sub: "Six days before and after", from: 21, to: 109, unit: "", delta: "+419%" },
+      { label: "Website orders", sub: "October to March, before and after the Shopify move", from: 2434, to: 2905, unit: "", delta: "+19%" },
     ],
   },
   traffic: {
@@ -434,16 +435,17 @@ export const cases: Case[] = [
     notes: ["Traffic and conversion figures are measured results. No single optimisation is credited with them."],
   },
   {
-    slug: "digital-commerce-performance", index: "03", mode: "Grow", client: "Jindal Herbals · Ecommerce · Performance Marketing",
+    slug: "digital-commerce-performance", index: "03", mode: "Grow", client: "Jindal Herbals · Ecommerce",
     title: "Digital Commerce & Performance",
-    summary: "Using structured campaign optimisation, tracking and performance evidence to improve the ecommerce funnel.",
-    context: "Jindal Herbals' direct-to-consumer store, where paid search was being judged on clicks, with little view of what happened on the site afterwards.",
-    role: "Digital strategy · campaign optimisation · UTM / tracking · creative coordination · performance analysis",
+    summary: "Making a mostly organic store easier to measure, then moving it to a better platform.",
+    context: "Jindal Herbals' direct-to-consumer store, where paid search was being judged on clicks, with little view of what happened on the site afterwards. Nearly all orders came without paid ads.",
+    role: "Digital strategy · platform move · campaign optimisation · UTM / tracking · creative coordination · performance analysis",
     status: "Coordinated · Measured",
     evidence: [
-      "Google Ads clicks: 2,101 → 4,624 (+120%)",
+      "Website orders after moving to Shopify: 2,434 → 2,905 (+19%)",
+      "Checkouts started: 21 → 109 (+419%)",
       "Add-to-carts: 77 → 385 (+400%)",
-      "Checkouts: 21 → 109 (+419%)",
+      "Google Ads clicks: 2,101 → 4,624 (+120%)",
       "Page views: 670 → 3,823 (+470%)",
       "CTR: 3.26% → 4.33% (+32%)",
       "Store conversion rate: 9.5% → 10.7% (January to November, 2025 and 2026)",
@@ -462,14 +464,20 @@ export const cases: Case[] = [
         { t: "stack", items: ["URL tracking / UTM structure", "Sitelinks", "Call-outs", "Structured snippets", "Additional headlines and descriptions", "Keyword research", "Creative asset coordination"] },
       ]},
       { id: "evidence", label: "Measured evidence", blocks: [
-        { t: "heading", text: "A six-day before / after comparison showed movement across the funnel." },
+        { t: "heading", text: "A short Google Ads test, October 2023: six days before and after." },
         { t: "metrics", items: [
           { label: "Clicks", from: "2,101", to: "4,624", delta: "+120%" },
           { label: "Page views", from: "670", to: "3,823", delta: "+470%" },
           { label: "Add-to-carts", from: "77", to: "385", delta: "+400%" },
-          { label: "Checkouts", from: "21", to: "109", delta: "+419%" },
+          { label: "Checkouts started", from: "21", to: "109", delta: "+419%" },
           { label: "CTR", from: "3.26%", to: "4.33%", delta: "+32%" },
         ] },
+      ]},
+      { id: "move", label: "Move to Shopify", blocks: [
+        { t: "decision", h: "Change the platform, not the ad budget.", p: "I proposed moving the store from Dukaan to Shopify. It went live in September 2024." },
+        { t: "metrics", items: [
+          { label: "Website orders, October to March", from: "2,434", to: "2,905", delta: "+19%" },
+        ], note: "Same six months, 2023-24 on Dukaan and 2024-25 on Shopify. Dukaan counts delivered orders, Shopify counts shipped orders. No single change is credited." },
       ]},
       { id: "store", label: "Store today", blocks: [
         { t: "heading", text: "The same number of online orders, from fewer visits." },
@@ -482,12 +490,12 @@ export const cases: Case[] = [
         { t: "decision", h: "Bring Amazon into the same store.", p: "I set up the marketplace connection so Amazon orders arrive in Shopify beside the website's own. Between May and November 2026, 855 Amazon orders came through it." },
       ]},
       { id: "outcome", label: "Outcome", blocks: [
-        { t: "statement", text: "From campaign activity ", em: "to a visible performance funnel." },
-        { t: "para", text: "The work created a more structured path from traffic acquisition to ecommerce actions, with clearer evidence for the next decision." },
+        { t: "statement", text: "The ad test made the funnel visible. ", em: "The platform move came next." },
+        { t: "para", text: "The campaign was small and short. The lasting changes were clearer tracking, a new platform and Amazon orders managed in the same place." },
       ]},
     ],
     notes: [
-      "The campaign figures are a six-day before / after comparison, so they show direction over a short window. They are not a long-term trend.",
+      "The campaign figures come from the October 2023 campaign report: six days before and after optimisation. They count checkouts started, not completed orders, and they are not a long-term trend.",
       "Before the work, only 670 page views were recorded against 2,101 ad clicks, so on-site activity was probably under-recorded. Part of the rise in page views, add-to-carts and checkouts may be better tracking. Clicks and CTR are reported by Google Ads and do not depend on site tracking.",
       "No single change is credited with the full movement.",
     ],
